@@ -1,0 +1,10 @@
+Evaluation_Type,Feature_Setup,Model,Val_PR_AUC,Test_PR_AUC,Val_ROC_AUC,Test_ROC_AUC,Test_Accuracy,Test_F1,Precision@100,Precision@500,Train_Time_Sec
+Chronological (May 13-20 Train -> May 20-28 Test),Behavioral (Out-of-Time Forward),Logistic Regression,0.1877,0.1935,0.4629,0.477,0.453,0.3015,0.17,0.132,0.29
+Chronological (May 13-20 Train -> May 20-28 Test),Behavioral (Out-of-Time Forward),Random Forest,0.2074,0.2093,0.4812,0.4937,0.5526,0.2732,0.2,0.226,9.63
+Chronological (May 13-20 Train -> May 20-28 Test),Behavioral (Out-of-Time Forward),XGBoost,0.2119,0.2115,0.494,0.4995,0.4944,0.2982,0.17,0.208,4.78
+Chronological (May 13-20 Train -> May 20-28 Test),Graph Structural (Out-of-Time Forward),Logistic Regression,0.638,0.6335,0.8324,0.8296,0.7919,0.5692,0.97,0.868,0.13
+Chronological (May 13-20 Train -> May 20-28 Test),Graph Structural (Out-of-Time Forward),Random Forest,0.7202,0.7238,0.8713,0.8734,0.8396,0.64,0.97,0.934,9.75
+Chronological (May 13-20 Train -> May 20-28 Test),Graph Structural (Out-of-Time Forward),XGBoost,0.732,0.7295,0.8775,0.8756,0.8187,0.6324,0.97,0.944,4.23
+Chronological (May 13-20 Train -> May 20-28 Test),Combined PromoShield (Chronological OOT),Logistic Regression,0.6364,0.6314,0.8305,0.8273,0.7915,0.5687,0.97,0.864,0.47
+Chronological (May 13-20 Train -> May 20-28 Test),Combined PromoShield (Chronological OOT),Random Forest,0.6914,0.6961,0.8652,0.8635,0.8274,0.6251,0.99,0.918,10.91
+Chronological (May 13-20 Train -> May 20-28 Test),Combined PromoShield (Chronological OOT),XGBoost,0.7247,0.7192,0.8736,0.8677,0.8168,0.6279,0.97,0.938,4.53

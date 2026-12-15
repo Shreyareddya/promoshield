@@ -1,0 +1,101 @@
+case_id,user_id,true_label,predicted_flag,recommendation,route_path,raw_groundedness,groundedness,revision_requested,repaired_by_critic,audit_steps,case_latency_sec,calibrated_score
+CASE-95D3072E,516997,0,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.354,0.5362
+CASE-24403987,237215,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.84,0.0086
+CASE-F26EC18B,132465,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,2.708,0.1
+CASE-9DC3C821,594275,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.225,0.82
+CASE-3256D80B,486076,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.387,0.3491
+CASE-2F6BF923,452670,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.685,0.1762
+CASE-31AFAE43,617951,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,2.888,0.9722
+CASE-87307B12,283530,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.76,0.0086
+CASE-846232EC,234006,1,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.367,0.0324
+CASE-7ADF9E7A,507580,1,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.938,0.0552
+CASE-27272AD8,606917,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,2.869,0.7961
+CASE-810D6A5A,527682,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,2.834,0.0978
+CASE-72BA388A,340938,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.649,0.0978
+CASE-99E7BFC9,646295,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.741,0.2109
+CASE-35E1170A,592788,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.346,0.4343
+CASE-26622F69,120064,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.519,0.3636
+CASE-1069F8A3,552217,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,10.293,0.0556
+CASE-70848551,557228,0,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.705,0.5362
+CASE-CB17F107,333621,1,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.612,0.0552
+CASE-F5360D3E,387920,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.325,0.4343
+CASE-0D74DD52,179153,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.872,0.134
+CASE-C4B160FE,284354,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.743,0.0556
+CASE-764E59A7,96185,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.793,0.82
+CASE-4DB84662,23973,1,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.712,0.0552
+CASE-BEB542A0,313779,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.496,0.0978
+CASE-E30B2897,158885,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.61,0.3818
+CASE-E114F2DB,195849,1,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.318,0.0552
+CASE-62847C1E,128827,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.16,0.0925
+CASE-132D8320,444780,1,0,DISMISS,fast_path,1.0,1.0,False,False,5,4.128,0.0556
+CASE-1F6B2DE5,542672,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.81,0.0324
+CASE-5F78A01B,417019,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.258,0.4341
+CASE-C056127F,289363,1,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.123,0.0456
+CASE-C4D67D17,351761,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.686,0.0552
+CASE-ACE15482,600136,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,7.591,0.7961
+CASE-6302E91D,338299,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,1.918,0.0
+CASE-1431F0B5,552653,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.121,0.6667
+CASE-2BB621F9,5634,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,1.855,0.0
+CASE-9C1AEE60,579059,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.461,0.0552
+CASE-10F27788,130834,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.778,0.1
+CASE-B2A3671E,443534,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.787,0.2109
+CASE-82814624,258302,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.383,0.6667
+CASE-3A145FA0,246817,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.558,0.9722
+CASE-DC1A5C1D,545531,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,5.194,0.7961
+CASE-D130D21B,490614,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.323,0.0321
+CASE-F3ACB7BC,351862,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.304,0.4341
+CASE-88F9FD40,547707,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,5.341,0.7961
+CASE-62D12AFF,575690,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.856,0.4341
+CASE-65FEE7E5,376620,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.15,0.5362
+CASE-6755A9A6,224312,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,6.435,0.0978
+CASE-B4717259,164725,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.889,0.82
+CASE-17EF793B,627929,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.271,0.2109
+CASE-48F33836,396455,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.73,0.134
+CASE-04FEF403,128668,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.15,0.6667
+CASE-66ACC580,632629,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,6.161,0.2109
+CASE-6729AF22,37034,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,7.493,0.9841
+CASE-29AFF663,343241,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,6.689,0.134
+CASE-B95DAA8B,172137,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,7.788,0.0978
+CASE-FC5756FA,621558,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.403,0.0552
+CASE-AF3EBA9A,256499,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.373,0.9722
+CASE-48A01783,173275,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.83,0.0324
+CASE-F206A8FA,234611,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,8.499,0.0321
+CASE-AD7135BE,300138,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.136,0.0552
+CASE-E48D34CE,504682,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.685,0.134
+CASE-E80B3EB4,503405,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.855,0.4343
+CASE-6EFCF5AC,497381,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.934,0.0
+CASE-E6AF79EE,422064,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,7.35,0.3714
+CASE-B289F0C5,84038,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.362,0.2109
+CASE-9D3C0B5A,596487,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,5.733,0.4343
+CASE-114AB9E9,284580,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.664,0.0086
+CASE-DADFF4A9,199002,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,6.224,0.0324
+CASE-B73E348A,217456,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,6.47,0.0945
+CASE-EF7787D3,266944,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,8.84,0.7961
+CASE-747248BA,166556,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.57,0.151
+CASE-2B9D777C,475130,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.577,0.4706
+CASE-7D45AFF5,170413,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,9.044,0.2109
+CASE-F070C498,324408,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,6.979,0.1308
+CASE-E0BEC641,494758,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.693,0.0245
+CASE-F38A41CE,605822,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,9.478,0.5962
+CASE-AB65C59F,169271,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.767,0.0
+CASE-32C08E18,114156,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,4.383,0.0
+CASE-2FD9E664,307036,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.191,0.134
+CASE-EAAF50EC,314328,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,1.776,0.0
+CASE-4CBFE9DD,177094,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,7.981,0.7961
+CASE-1CDA6BA4,247346,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.365,0.4343
+CASE-AB966C2C,444707,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.434,0.5362
+CASE-85D694CA,480187,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.55,0.1762
+CASE-15298AC4,123497,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,3.411,0.4341
+CASE-825D294C,468910,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.279,0.7961
+CASE-11B8A894,380762,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,9.446,0.4341
+CASE-09573740,385046,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,2.988,0.4343
+CASE-DF256B49,575445,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,4.769,0.0978
+CASE-852414D5,97937,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.988,0.0086
+CASE-B3671F9C,510198,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,9.493,0.2109
+CASE-11E9B665,359082,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.525,0.0552
+CASE-BF7755B4,379853,1,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,9.54,0.2109
+CASE-CC25BFAE,203565,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,2.809,0.4341
+CASE-FCD30822,406726,0,1,"FLAG_MANUAL_REVIEW, requires human approval",deep_graph_path,1.0,1.0,False,False,6,9.145,0.3818
+CASE-B5E5ED8A,163037,1,1,"RECOMMEND_RESTRICTION, requires human approval",deep_graph_path,1.0,1.0,False,False,6,9.732,0.7961
+CASE-8D7E66DD,69927,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,3.458,0.0456
+CASE-DBB9DCB6,338959,0,0,DISMISS,fast_path,1.0,1.0,False,False,5,2.826,0.0

@@ -1,0 +1,57 @@
+project:
+  name: "PromoShield"
+  version: "1.0.0"
+  description: "Agentic AI Platform for Promotion Abuse Detection using Behavioral and Graph Intelligence"
+  seed: 42
+
+paths:
+  raw_zip: "rasje-osfstorage-archive.zip"
+  data_dir: "data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  features_dir: "data/features"
+  fixtures_dir: "data/fixtures"
+  models_dir: "models"
+  reports_dir: "reports"
+  dashboard_data_dir: "promo_dashboard/data"
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  stratify: true
+  random_state: 42
+
+leakage_safeguards:
+  target_encoding_strategy: "k_fold_out_of_fold"
+  num_folds: 5
+  smoothing_prior_alpha: 10.0
+  mask_eval_labels: true
+
+graph:
+  relations: ["r1", "r3", "r6", "r7", "r8"]
+  max_group_size: 10
+  prune_strategy: "relation_types_ge_2_or_weight_ge_3"
+  louvain_resolution: 1.0
+  louvain_random_state: 42
+
+models:
+  baseline_models: ["logistic_regression", "random_forest", "xgboost"]
+  advanced_models: ["lightgbm", "catboost", "xgboost_optuna", "graphsage"]
+  calibration_method: "isotonic"
+  operating_threshold: 0.50
+
+agents:
+  default_model: "gemini-2.5-flash"
+  temperature: 0.1
+  max_supervisor_steps: 5
+  retry_attempts: 5
+  backoff_factor: 1.5
+  cache_ttl_seconds: 3600
+  enable_critic_guardrail: true
+  min_groundedness_threshold: 0.98
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  enable_sse_streaming: true

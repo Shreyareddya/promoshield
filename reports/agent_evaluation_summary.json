@@ -1,0 +1,32 @@
+{
+  "total_cases": 100,
+  "accuracy": 0.68,
+  "precision": 0.6324,
+  "recall": 0.86,
+  "f1": 0.7288,
+  "raw_groundedness": 1.0,
+  "groundedness": 1.0,
+  "hallucination_delta": 0.0,
+  "revisions_triggered_count": 0,
+  "repaired_by_critic_count": 0,
+  "critic_pass_rate": 1.0,
+  "fast_path_count": 32,
+  "deep_graph_path_count": 68,
+  "fast_path_avg_steps": 5.0,
+  "deep_path_avg_steps": 6.0,
+  "fast_path_avg_latency_sec": 3.437,
+  "deep_path_avg_latency_sec": 4.92,
+  "score_shap_only_ablation": {
+    "accuracy": 0.68,
+    "precision": 0.6324,
+    "recall": 0.86,
+    "f1": 0.7288,
+    "avg_latency_seconds": 1.24,
+    "provides_evidence_dossier": false,
+    "provides_community_subgraph": false,
+    "provides_critic_audit": false
+  },
+  "avg_latency_seconds": 4.445,
+  "elapsed_seconds": 444.54,
+  "gemini_live_enabled": true
+}

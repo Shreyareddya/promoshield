@@ -1,0 +1,32 @@
+# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.tmp/
+catboost_info/
+
+# Environment & Secrets
+.env
+*.local
+
+# Large Datasets, Derived Parquets, Model Artifacts & LLM Cache
+data/raw/*.csv
+data/processed/
+data/features/
+data/cache/
+promo_dashboard/data/
+*.zip
+*.parquet
+*.joblib
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

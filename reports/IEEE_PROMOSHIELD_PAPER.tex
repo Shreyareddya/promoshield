@@ -1,0 +1,196 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{PromoShield: An Explainable Multi-Relational Graph Analytics and Critic-Verified Agentic AI Framework for Promotion Abuse Detection}
+
+\author{
+\IEEEauthorblockN{Shreya Reddy A, Kollareddy Lalith Subramanyaswara Reddy, Darshan E.S, Harish S.P, Sridhar D, Oswalt Manoj S}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering, Alliance University}\\
+Bengaluru, Karnataka -- 562106, India\\
+\{2023BCSE07AED209, 2023BCSE07AED121, 2023BCSE07AED075, 2023BCSE07AED098\}@alliance.edu.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Coordinated promotion abuse syndicates exploit e-commerce welcome vouchers, referral bounties, and flash-sale subsidies by distributing purchases across thousands of low-velocity ``puppet'' accounts. Evaluated in isolation, individual puppet accounts closely mimic genuine shoppers, causing purely tabular behavioral detectors to collapse to random chance. We present \textbf{PromoShield}, an end-to-end multi-relational graph analytics, stacking ensemble, and critic-verified agentic investigation framework evaluated on the Public Promotion Abuse (PPA) benchmark (22,456,547 transactions; 3,267,961 users; 8 relational modalities $r_1$--$r_8$). First, we diagnose and eliminate a pervasive bipartite graph explosion bug in unconstrained co-occurrence joins---where 90.56\% of coupon-linked pairs spanned unrelated products---by enforcing spatial-temporal context scoping and integrating multi-relational edges ($r_2$ share links, $r_4$ retail stores, $r_7$ coupons). Second, we introduce a strictly leak-free 5-fold Out-of-Fold (OOF) community target encoder alongside a 2-layer GraphSAGE network (32-dimensional embeddings) and a stacking ensemble (XGBoost, LightGBM, CatBoost, Logistic Regression meta-learner). On a frozen 70/15/15 stratified partition ($N=63,179$, 21.11\% fraud prevalence), behavioral features alone achieve 0.2124 Test PR-AUC (chance = 0.2111), whereas PromoShield achieves \textbf{0.7266 Test PR-AUC} (+244\% lift), \textbf{0.8734 Test ROC-AUC}, and \textbf{100.00\% Precision@100}, while maintaining \textbf{0.7192 Test PR-AUC} ($\Delta = -0.0025$) on a held-out chronological split (May 13--20 $\rightarrow$ May 20--28). Isotonic calibration reduces Brier loss by 22.3\% (0.1307 $\rightarrow$ 0.1016) and establishes a cost-optimal triage threshold $p^* = 0.0909$. Finally, we pair exact TreeSHAP explanations with a LangGraph multi-agent investigation pipeline audited by an independent Critic verifier (100.00\% factual groundedness and 86.00\% decision recall across 100 blinded cases with live Gemini~2.5~Flash), deploy batch inference across 2,962,344 unlabeled accounts in 37.86~seconds, and monitor post-deployment shift via PSI, KS tests, and River ADWIN.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Promotion Abuse Detection, Multi-Relational Graph Neural Networks, GraphSAGE, Louvain Community Detection, Target Leakage Mitigation, TreeSHAP, Agentic AI, Concept Drift Monitoring.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Digital commerce platforms deploy promotional incentives---new-user welcome discounts, referral bounties, group-buying rebates, and targeted coupons---to accelerate user acquisition. Organized fraud syndicates systematically harvest these subsidies by operating farms of ``puppet'' accounts across device emulators, SIM boxes, shared pickup hubs, and coordinated referral chains~\cite{li2025promoguardian}. Unlike high-velocity payment card fraud, promotion abuse syndicates intentionally throttle per-account transaction volume so that each account places only a handful of ordinary-looking orders.
+
+Empirical analysis on the Public Promotion Abuse (PPA) dataset~\cite{li2025promoguardian} confirms this camouflage: across deciles of order volume (1--2 orders vs.\ 15+ orders), fraud prevalence remains virtually constant around 21.05\%--21.14\%. Consequently, conventional account-level tabular classifiers cannot separate coordinated abusers from legitimate shoppers.
+
+However, coordinating hundreds of puppet accounts leaves structural footprints across shared operational resources: delivery locations ($r_1$), invitation share links ($r_2$), delivery identities ($r_3$), physical merchant pickup points ($r_4$), group-buying teams ($r_5$), promotion campaigns ($r_6$), coupon codes ($r_7$), and incentive stimulations ($r_8$). Modeling these interactions as a multi-relational graph enables collective syndicate detection, provided two major engineering pitfalls are avoided:
+\begin{enumerate}
+    \item \textbf{Unconstrained Bipartite Graph Explosion:} Naively linking users who share a public coupon or promotion across an entire catalog merges millions of unrelated shoppers into giant spurious cliques.
+    \item \textbf{Community Target Leakage:} Computing community fraud priors across all labeled nodes prior to train/test splitting leaks test labels directly into input features, artificially inflating offline metrics.
+\end{enumerate}
+
+Operational fraud teams also require transparent, auditable rationales rather than opaque scores, and prohibit fully automated account bans due to false-positive customer friction. To address these requirements, \textbf{PromoShield} contributes:
+\begin{itemize}
+    \item \textbf{Context-Scoped Multi-Relational Graph Pipeline:} Resolves bipartite explosion via spatial-temporal context scoping (\texttt{order\_time}, \texttt{sku\_id}, group size $\le 10$, inverse-degree weighting) and multi-relational edge fusion ($r_1$--$r_8$), achieving 96.87\% Louvain community purity on covered training nodes.
+    \item \textbf{Mathematically Verified Leak-Free Target Encoding:} Implements 5-fold Out-of-Fold (OOF) and Leave-One-Out (LOO) Bayesian smoothed community encoders with unit-tested zero self-label contribution, quantifying and removing +0.0225 to +0.0683 PR-AUC leakage inflation.
+    \item \textbf{Hybrid GraphSAGE + Stacking Ensemble \& Calibration:} Combines 14 behavioral features, 8 graph/community metrics, OOF community priors, and 32-dim GraphSAGE embeddings (55 features) into an XGBoost + LightGBM + CatBoost stacking ensemble achieving \textbf{0.7266 Test PR-AUC}, \textbf{0.8734 ROC-AUC}, and \textbf{100.00\% Precision@100}, with chronological stability (\textbf{0.7192 Test PR-AUC}).
+    \item \textbf{Explainable, Critic-Verified Agentic Triage:} Integrates exact TreeSHAP attributions with a LangGraph state machine (Risk, Behavior, Graph, Policy, Explainer, and Critic agents) enforcing human-in-the-loop adjudication.
+    \item \textbf{Production Batch Scoring \& Continuous Drift Monitoring:} Streams 2,962,344 unlabeled accounts via DuckDB in 37.86~s and tracks feature/score stability with PSI, two-sample KS tests, and River ADWIN streaming drift detection.
+\end{itemize}
+
+\section{Related Work}
+\textbf{Graph-Based Fraud \& Promotion Abuse Detection:} Prior anti-abuse systems model collusive rings via dense subgraph mining (FRAUDAR~\cite{hooi2016fraudar}), multi-relation knowledge graph fusion (PromoGuardian~\cite{li2025promoguardian}), and inductive graph neural networks (GraphSAGE~\cite{hamilton2017inductive}). PromoGuardian~\cite{li2025promoguardian} introduced the PPA benchmark and showed that fusing spatial-temporal and multi-relational signals outperforms single-account baselines by $2.1\times$--$5.0\times$. PromoShield builds on PPA while formalizing leak-free OOF feature engineering, probability calibration, cost-sensitive thresholding, and explainable human-in-the-loop operations.
+
+\textbf{Target Encoding \& Leakage Auditing:} High-cardinality categorical/community priors are prone to severe target leakage when computed globally~\cite{kaufman2012leakage}. PromoShield enforces strict OOF Bayesian smoothing and validates pipeline integrity via label-permutation negative controls and unit-tested label-flip invariance.
+
+\textbf{Explainable \& Agentic AI in Fraud Operations:} TreeSHAP~\cite{lundberg2020treeshap} provides exact polynomial-time Shapley attributions for tree ensembles. Multi-agent orchestration frameworks enable LLM agents to query deterministic analytical APIs, yet unconstrained LLMs risk fabricating quantitative evidence. PromoShield pairs deterministic ML/DuckDB tools with an automated Critic verifier node and immutable provenance logging.
+
+\section{Problem Formulation and Dataset}
+Let $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{R})$ denote a multi-relational user graph where $\mathcal{V}$ ($|\mathcal{V}| = 3,267,961$) represents user accounts and $\mathcal{E}$ ($|\mathcal{E}| \approx 10.01\text{M}$) denotes pairwise edges annotated across eight relation modalities $\mathcal{R} = \{r_1, \dots, r_8\}$. A subset $\mathcal{V}_L \subset \mathcal{V}$ ($|\mathcal{V}_L| = 305,617$; 68,533 fraud = 22.42\%, 237,084 normal) carries ground-truth abuse labels $y_v \in \{0, 1\}$, while $\mathcal{V}_U = \mathcal{V} \setminus \mathcal{V}_L$ ($|\mathcal{V}_U| = 2,962,344$, 90.65\%) is unlabeled. Transaction logs span 22,456,547 orders across May 13--28.
+
+For reproducible ablation benchmarking, we construct a frozen modeling partition of $N = 63,179$ labeled accounts (13,336 fraud, 49,843 normal; 21.11\% positive class prevalence) using stratified 70/15/15 splits (\texttt{seed=42}): 44,225 training, 9,477 validation, and 9,477 test accounts. Separately, we construct a strict chronological out-of-time split training on May 13--20 order histories and evaluating on May 20--28.
+
+Given behavioral aggregates $\mathbf{x}_v^{\text{beh}}$, graph structural metrics $\mathbf{x}_v^{\text{graph}}$, and inductive neighborhood representations $\mathbf{z}_v^{\text{GNN}}$, our objective is to learn a calibrated risk estimator $\hat{p}_v = P(y_v = 1 \mid \mathbf{x}_v) \in [0, 1]$ that maximizes Precision-Recall AUC (PR-AUC) under class imbalance and routes accounts via Bayes-optimal cost thresholding.
+
+\section{Methodology}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/promoshield_system_architecture.png}
+    \caption{PromoShield end-to-end 5-stage architecture: DuckDB streaming ingestion, context-scoped multi-relational graph and 2-layer GraphSAGE embeddings, strict OOF 55-feature store, calibrated stacking ensemble with TreeSHAP, and Critic-verified LangGraph agentic triage with River ADWIN drift monitoring.}
+    \label{fig:arch}
+\end{figure*}
+
+\subsection{Vectorized DuckDB Ingestion and Behavioral Aggregation}
+To process 22.45M CSV transactions within a 4~GB memory budget, PromoShield streams raw logs through DuckDB into columnar Apache Parquet files, extracting 14 behavioral velocity and diversity features per account: \texttt{transaction\_count}, \texttt{unique\_skus}, \texttt{active\_days}, \texttt{transactions\_per\_active\_day}, and per-relation transaction and unique-entity counts across $r_1, r_3, r_6, r_7, r_8$.
+
+\subsection{Diagnosing Bipartite Explosion and Context-Scoped Graph Construction}
+Unconstrained entity co-occurrence joins (\texttt{a.relation\_value = b.relation\_value}) create massive false-positive cliques: in our audit of \texttt{order\_train.csv}, 90.56\% of $r_7$ (coupon) user pairs purchased completely different SKUs and 88.34\% transacted on different days (98.45\% / 94.06\% for $r_1$; 99.62\% / 98.11\% for $r_6$). PromoShield enforces spatial-temporal context scoping:
+\begin{equation}
+\text{Edge}(u_i, u_j) \iff (t_i = t_j) \land (\text{sku}_i = \text{sku}_j) \land (r_{k,i} = r_{k,j}) \land (|S_{t,\text{sku},r_k}| \le 10)
+\end{equation}
+with inverse-degree weighting $w_e = 1 / \log_2(|S_{t,\text{sku},r_k}| + 1)$. Pruning to high-confidence edges ($|\mathcal{R}| \ge 2$ or $w \ge 2.0$) reduces 11,612,854 raw context edges to 695,040 edges across 644,373 nodes. Because \texttt{order\_train.csv} omits private platform linkages ($r_2$ share links and $r_4$ retail stores) that carry peak fraud homophily ($r_4$: 84.00\%, $r_2$: 81.05\% in \texttt{edge.csv}), our production pipeline integrates all 8 modalities from \texttt{edge.csv} alongside Louvain modularity partitioning (199,500 communities across 3.27M users).
+
+\subsection{Strictly Leak-Free Out-of-Fold Community Target Encoding}
+For any training node $i$ belonging to fold $\mathcal{F}_k$ ($K=5$) and Louvain community $\mathcal{C}(i)$, the smoothed community fraud prior is computed exclusively from the remaining $K-1$ folds:
+\begin{equation}
+\text{FraudRate}_{\text{OOF}}(i \in \mathcal{F}_k) = \frac{\sum_{j \in \mathcal{C}(i) \cap (\mathcal{D}_{\text{train}} \setminus \mathcal{F}_k)} y_j + \alpha \bar{y}_{\text{train},-k}}{|\mathcal{C}(i) \cap (\mathcal{D}_{\text{train}} \setminus \mathcal{F}_k)| + \alpha}, \quad \alpha = 10.0
+\end{equation}
+Validation, test, and unlabeled inference nodes use aggregate statistics solely from $\mathcal{D}_{\text{train}}$, defaulting unseen communities to $\bar{y}_{\text{train}} = 0.2111$. Four automated unit tests verify exact zero self-label contribution under label-flipping perturbations.
+
+\subsection{GraphSAGE Embeddings, Stacking Ensemble, and Isotonic Calibration}
+A 2-layer PyTorch Geometric GraphSAGE network (\texttt{SAGEConv}, hidden=64, output=32, dropout=0.2, 25 epochs, class-weighted BCE loss) generates 32-dimensional topological embeddings. Concatenating 14 behavioral features, 7 structural degree features, \texttt{community\_size}, \texttt{community\_id\_fraud\_rate\_oof}, and 32 GNN embeddings yields a 55-dimensional feature space. Three diverse gradient-boosted base learners (XGBoost, LightGBM, CatBoost) produce 5-fold OOF meta-features for a balanced Logistic Regression meta-learner.
+
+To align predicted scores with empirical fraud probabilities, we apply Isotonic Regression calibration on the validation partition. Given false-negative fraud loss $C_{\text{FN}} = \$100$ and manual audit false-positive cost $C_{\text{FP}} = \$10$, the Bayes-optimal decision threshold is:
+\begin{equation}
+p^* = \frac{C_{\text{FP}}}{C_{\text{FN}} + C_{\text{FP}}} = \frac{10}{100 + 10} = 0.0909
+\end{equation}
+
+\subsection{TreeSHAP, LangGraph Critic-Verified Agentic Tier, and Drift Monitoring}
+Local feature attributions are computed via exact TreeSHAP (\texttt{shap.TreeExplainer}). Borderline or high-risk cases are routed through a LangGraph state machine orchestrating six specialized nodes: Risk Scoring, Behavior Analysis, Graph Collusion Analysis, Policy Decision, Explainer Synthesis (Gemini~2.5~Flash with disk caching and deterministic fallback), and an independent Critic Verifier that audits five quantitative and policy assertions against raw tool payloads before queuing cases for human review. Post-deployment monitoring scores all 2,962,344 unlabeled accounts in chunked DuckDB passes and computes Population Stability Index (PSI), two-sample Kolmogorov-Smirnov (KS) tests, and streaming River \texttt{ADWIN} ($\delta = 0.002$) drift alerts.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/promoshield_collusion_ring.png}
+    \caption{Real multi-relational collusion ring extracted from Louvain Community \#3043890 (26 nodes, 325 edges, 100.0\% train fraud ratio), densely connected via private anchor edges ($r_2$/$r_4$).}
+    \label{fig:ring}
+\end{figure}
+
+\section{Experimental Setup and Results}
+
+\subsection{Ablation Matrix and Leakage Audit}
+Table~\ref{tab:ablation} summarizes the frozen 70/15/15 benchmark across feature groups and model families, and Fig.~\ref{fig:curves} visualizes the Precision-Recall curves, ROC curves, and Isotonic Calibration reliability diagram.
+
+\begin{table*}[t]
+\centering
+\caption{Empirical Benchmark Matrix (Frozen 70/15/15 Split, $N=63,179$, Prevalence = 0.2111)}
+\label{tab:ablation}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration / Architecture} & \textbf{Feats} & \textbf{Val PR-AUC} & \textbf{Test PR-AUC} & \textbf{Test ROC-AUC} & \textbf{Test F1} & \textbf{P@100} \\
+\midrule
+Chance Baseline (Prevalence) & 0 & 0.2111 & 0.2111 & 0.5000 & -- & 21.11\% \\
+Behavioral Only (LogReg) & 14 & 0.2051 & 0.2182 & 0.5119 & 0.3122 & 25.00\% \\
+Behavioral Only (Random Forest) & 14 & 0.2063 & 0.2120 & 0.4991 & 0.2831 & 25.00\% \\
+Behavioral Only (XGBoost) & 14 & 0.2105 & 0.2124 & 0.5056 & 0.3077 & 20.00\% \\
+Corrected Context Graph Only (XGB) & 8 & 0.2132 & 0.2097 & 0.4958 & 0.1259 & 20.00\% \\
+\texttt{edge.csv} Graph Only (LogReg, OOF) & 8 & 0.6380 & 0.6335 & 0.8296 & 0.5692 & 97.00\% \\
+\texttt{edge.csv} Graph Only (RF, OOF) & 8 & 0.7202 & 0.7238 & 0.8734 & 0.6400 & 97.00\% \\
+\texttt{edge.csv} Graph Only (XGBoost, OOF) & 8 & 0.7320 & \textbf{0.7295} & \textbf{0.8756} & 0.6324 & 97.00\% \\
+Combined PromoShield (LogReg, OOF) & 22 & 0.6369 & 0.6325 & 0.8290 & 0.5694 & 97.00\% \\
+Combined PromoShield (RF, OOF) & 22 & 0.6983 & 0.7046 & 0.8642 & 0.6249 & \textbf{100.00\%} \\
+Combined PromoShield (XGBoost, OOF) & 22 & 0.7231 & 0.7217 & 0.8709 & 0.6256 & 97.00\% \\
+GraphSAGE Standalone (PyG 2-layer) & 32 & 0.4680 & 0.4702 & 0.7484 & -- & 88.00\% \\
+\textbf{Stacking Ensemble + GNN (XGB+LGBM+Cat)} & \textbf{55} & \textbf{0.7265} & \textbf{0.7266} & \textbf{0.8734} & \textbf{0.6197} & \textbf{100.00\%} \\
+\midrule
+Shuffled-Label Negative Control (XGB) & 22 & 0.2279 & 0.2215 & 0.5229 & -- & 21.00\% \\
+Naive Leaked Target Encoding (XGB) & 22 & 0.7562 & 0.7442 & 0.8990 & 0.6364 & 99.00\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/promoshield_pr_roc_calibration.png}
+    \caption{Test-set discrimination and calibration evaluation: (a) Precision-Recall curves showing +244\% lift over behavioral-only chance; (b) ROC curves (0.8734 AUC); (c) Isotonic Regression reliability curve reducing Brier score from 0.1307 to 0.1016.}
+    \label{fig:curves}
+\end{figure*}
+
+Key findings: (1) Behavioral-only models yield 0.2124 Test PR-AUC, proving individual account velocity carries zero syndicate signal; (2) Multi-relational graph topology lifts Stacking+GNN Test PR-AUC to \textbf{0.7266} (+244\% over chance) with \textbf{100.00\% Precision@100} and \textbf{93.80\% Precision@500}; (3) Naive leaked encoding inflates XGBoost Test PR-AUC by +0.0225 (and LogReg by +0.0683), which our OOF encoder removes; and (4) Shuffling training labels collapses Val PR-AUC to 0.2279, confirming genuine structural signal.
+
+\subsection{Like-for-Like Graph Baselines, Multi-Seed Rigor, and Label-Bias Audit}
+To establish a direct benchmark against PromoGuardian~\cite{li2025promoguardian} and prior graph detectors, we evaluate fixed-threshold Precision, Recall, and F1 alongside 5-seed runs (\texttt{seeds = [42, 101, 202, 303, 404]}) and train-only GNN feature normalization:
+\begin{itemize}
+    \item \textbf{Graph Baselines vs.\ PromoShield (Frozen Split, 21.11\% Fraud):} A FRAUDAR-style~\cite{hooi2016fraudar} greedy dense-subgraph peeling baseline achieves 0.3583 PR-AUC (0.6297 ROC-AUC, 0.3719 F1, 67.00\% P@100); 2-layer GraphSAGE~\cite{hamilton2017inductive} achieves 0.4723 PR-AUC (0.7512 ROC-AUC, 0.4711 F1@Val*, 91.00\% P@100); and a 2-layer multi-head GAT achieves 0.4624 PR-AUC (0.7373 ROC-AUC, 0.4542 F1@Val*, 86.00\% P@100). By contrast, \textbf{PromoShield Stacking+GNN} attains \textbf{0.7262 Test PR-AUC}, \textbf{0.8729 ROC-AUC}, \textbf{0.6404 F1@Val*}, and \textbf{100.00\% P@100}, with a 5-seed mean of \textbf{0.7377 $\pm$ 0.0116 PR-AUC}, \textbf{0.8795 $\pm$ 0.0064 ROC-AUC}, and \textbf{99.60\% $\pm$ 0.55\% P@100} (vs.\ Behavioral-Only XGBoost 0.2108 $\pm$ 0.0031 PR-AUC). PromoGuardian~\cite{li2025promoguardian} reports $P=0.9107, R=0.6992, F1=0.7911$ on the full 5.69M-user evaluation (1.68\% fraud plus sampled unlabeled groups), whereas the public OSF release filters the graph to 3,267,961 test-window users (21.11\% modeling prevalence).
+    \item \textbf{Label-Construction Bias ($r_4$ Removal) \& Small-Group Recall:} Because PromoGuardian sampled heuristic normal users from 1,000 clean retail-store headers ($r_4$), we ablated $r_4$ completely from \texttt{edge.csv}. Removing $r_4$ shifts Test PR-AUC from 0.7814 to \textbf{0.6697} (\textbf{0.8403 ROC-AUC}, \textbf{97.00\% P@100}, \textbf{92.42\% Louvain purity}), and Behavior + No-$r_4$ Degrees (without community priors) retains 0.4371 PR-AUC / 0.7212 ROC-AUC. Across small communities ($<10$ members, where PromoGuardian reports 85\% of false negatives), PromoShield achieves \textbf{80.20\% recall} (0.9206 ROC-AUC) on the full graph and \textbf{56.11\% recall} without $r_4$.
+    \item \textbf{Context Cap, Cost Sensitivity \& Interactive Latency:} Relaxing the $r_7$ context cap from $10 \rightarrow 25 \rightarrow 50$ expands edges $13\times$ (4.07M $\rightarrow$ 53.17M) while degrading label agreement (0.6734 $\rightarrow$ 0.6546). Sweeping $C_{\text{FN}}:C_{\text{FP}}$ from 2:1 ($p^*=0.3333$, F1 0.6455) to 20:1 ($p^*=0.0476$, Recall 97.10\%) yields monotonic triage trade-offs (\$5,580 to \$320,720 simulated net savings). Warm-cache FastAPI interactive triage latency measures 223.0~ms ($p_{50}$) for scoring and 320.6--449.4~ms ($p_{50}$) for triage, subgraphs, and TreeSHAP.
+\end{itemize}
+
+\subsection{Chronological Generalization, Calibration, and TreeSHAP}
+On the held-out chronological split (May 13--20 Train $\rightarrow$ May 20--28 Test), Combined PromoShield XGBoost achieves \textbf{0.7192 Test PR-AUC}, \textbf{0.8677 Test ROC-AUC}, \textbf{81.68\% accuracy}, \textbf{0.6279 F1}, \textbf{97.00\% P@100}, and \textbf{93.80\% P@500}, exhibiting negligible decay ($\Delta = -0.0025$ vs.\ stratified XGBoost); Isotonic-calibrated chronological XGBoost attains \textbf{0.6420 F1} ($P=0.6250, R=0.6600$) at its validation-tuned F1 threshold (0.3333). Isotonic calibration reduces test Brier score from \textbf{0.1303} to \textbf{0.1015} ($-22.1\%$). As shown in Fig.~\ref{fig:shap}, TreeSHAP global attributions identify \texttt{community\_id\_fraud\_rate\_oof} (mean $|\text{SHAP}| = 1.2127$), \texttt{degree} (0.2993), \texttt{gnn\_emb\_28} (0.2891), and \texttt{community\_size} (0.1925) as dominant predictors.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/promoshield_treeshap_waterfall.png}
+    \caption{TreeSHAP explainability: (a) Global mean $|\text{SHAP}|$ importance across the 55-feature space; (b) Local feature attribution breakdown for held-out test abuser \#468910 ($p = 0.800$).}
+    \label{fig:shap}
+\end{figure*}
+
+\subsection{Adaptive Blinded Agent Evaluation, Batch Inference, and Drift Monitoring}
+\begin{itemize}
+    \item \textbf{Adaptive Agent Benchmark ($N=100$):} Across 100 quarantined test cases (50 fraud, 50 normal) evaluated with adaptive routing and a Critic reject-and-revise loop, 32/100 low-risk cases followed the Fast-Path (3.44~s/case, skipping subgraph extraction) vs.\ 68/100 on the Deep Graph Path (4.92~s/case). Both pre-Critic \texttt{raw\_groundedness} and post-Critic \texttt{groundedness} reached \textbf{100.00\%} (0 revisions/repairs needed), while decision routing at $p^*=0.0909$ achieved \textbf{86.00\% recall}, \textbf{63.24\% precision}, \textbf{72.88\% F1}, and \textbf{68.00\% accuracy}---matching Score+SHAP thresholding (1.24~s/case) with zero decision drift while adding Critic-verified dossiers and subgraph forensics.
+    \item \textbf{Unlabeled Batch Inference:} Scoring all \textbf{2,962,344} unlabeled accounts completed in \textbf{37.86~s} (39.79~MB Parquet). Using the calibrated model ($p^* = 0.0909$), 202 accounts were tiered \texttt{CRITICAL} ($\ge 0.80$), 85,079 \texttt{HIGH} (0.50--0.80), 2,391,258 \texttt{MEDIUM} (0.25--0.50), and 485,805 \texttt{LOW} ($<0.25$), routing 85,281 accounts to \texttt{RECOMMEND\_RESTRICTION} (human-approved) and 90,139 to \texttt{AUTO\_PASS}.
+    \item \textbf{PSI / KS \& River ADWIN Drift:} Comparing 50,000 labeled reference records against 45,290 unlabeled production samples shows \textbf{18/22 features remain stable} (\texttt{transaction\_count} PSI = 0.0085, \texttt{unique\_skus} PSI = 0.0062, $r_1$--$r_8$ transaction counts PSI $\le 0.011$), while 4 graph topology features exhibit severe selection shift (\texttt{community\_size} PSI = 0.5183, \texttt{degree} PSI = 0.4177, \texttt{r6\_degree} PSI = 0.2804; labeled mean degree 10.48 vs.\ unlabeled 5.58). Zero-padding GNN embeddings for unlabeled nodes outside the 63,179 embedding subgraph induced a calibrated score shift (Score PSI = 3.2119; mean $0.2111 \rightarrow 0.3541$) detected immediately by 5 River ADWIN alerts ($\delta = 0.002$).
+\end{itemize}
+
+\section{Limitations and Governance}
+First, our batch scoring pipeline zero-padded the 32 GraphSAGE embeddings for the 2.96M unlabeled accounts lacking precomputed embeddings; as our River ADWIN monitor confirmed, zero-padding shifts XGBoost leaf routing and inflates \texttt{MEDIUM}-tier volume, motivating full-graph inductive GraphSAGE mini-batch inference in future iterations. Moreover, because the 2,962,344 unlabeled accounts lack ground-truth labels, batch tier counts represent model predictions rather than verified fraud outcomes. Second, our $r_4$ ablation shows that while multi-relational signal remains strong without retail stores (0.6697 PR-AUC, 0.8403 ROC-AUC), part of the full-graph lift relies on $r_4$ where PromoGuardian's heuristic normal sampling clusters accounts by clean store headers; shared physical pickup hubs ($r_4$) or locations ($r_1$) can also co-locate genuine consumers. Third, our FastAPI layer operates at interactive analyst triage latency (223--449~ms median) rather than sub-10~ms inline checkout blocking. PromoShield therefore enforces strict human-in-the-loop governance: autonomous account terminations are prohibited, and every agent dossier undergoes Critic verification before analyst adjudication.
+
+\section{Conclusion}
+PromoShield demonstrates that combining context-scoped multi-relational graph analytics, strictly leak-free OOF target encoding, GraphSAGE embeddings, and calibrated gradient-boosted stacking transforms promotion abuse detection from random chance (0.2124 PR-AUC) to operational precision (\textbf{0.7266 Test PR-AUC}, \textbf{100.00\% Precision@100}). Paired with TreeSHAP explanations, Critic-verified LangGraph investigations, 37.86~s multi-million-user batch scoring, and River ADWIN drift monitoring, the platform provides a reproducible, production-oriented blueprint for explainable e-commerce anti-abuse.
+
+\begin{thebibliography}{9}
+\bibitem{li2025promoguardian} Z. Li et al., ``PromoGuardian: Detecting Promotion Abuse Fraud with Multi-Relation Fused Graph Neural Networks,'' \textit{arXiv preprint arXiv:2510.12652}, 2025.
+\bibitem{hooi2016fraudar} B. Hooi et al., ``FRAUDAR: Bounding Graph Fraud in the Face of Camouflage,'' in \textit{Proc. ACM SIGKDD}, 2016, pp. 895--904.
+\bibitem{hamilton2017inductive} W. L. Hamilton, R. Ying, and J. Leskovec, ``Inductive Representation Learning on Large Graphs,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2017.
+\bibitem{kaufman2012leakage} S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, ``Leakage in Data Mining: Formulation, Detection, and Avoidance,'' \textit{ACM Trans. Knowl. Discov. Data}, vol. 6, no. 4, 2012.
+\bibitem{lundberg2020treeshap} S. M. Lundberg et al., ``From Local Explanations to Global Understanding with Explainable AI for Trees,'' \textit{Nature Machine Intelligence}, vol. 2, pp. 56--67, 2020.
+\end{thebibliography}
+
+\end{document}

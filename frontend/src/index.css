@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme="midnight-teal"] {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+
+  /* Theme 1: Soft Pearl Background + Deep Midnight Teal & Warm Sunset Peach */
+  --ps-bg-base: #f4efe6;
+  --ps-bg-surface: #fbf8f2;
+  --ps-bg-surface-alpha: rgba(251, 248, 242, 0.9);
+  --ps-bg-elevated: #ebe3d5;
+  --ps-bg-hover: rgba(223, 213, 197, 0.55);
+  --ps-border: #dfd5c5;
+  --ps-border-strong: #c8baa5;
+
+  --ps-text-primary: #093640;
+  --ps-text-secondary: #154e5b;
+  --ps-text-muted: #4b7078;
+
+  --ps-accent: #0c5463;
+  --ps-accent-strong: #093640;
+  --ps-accent-soft: rgba(12, 84, 99, 0.1);
+  --ps-accent-border: rgba(12, 84, 99, 0.28);
+  --ps-accent-contrast: #fbf8f2;
+
+  --ps-warm: #d66033;
+  --ps-warm-light: #ff9466;
+  --ps-warm-soft: rgba(255, 148, 102, 0.18);
+  --ps-warm-border: rgba(214, 96, 51, 0.36);
+
+  --ps-secondary: #0f4c5c;
+  --ps-secondary-soft: rgba(15, 76, 92, 0.1);
+  --ps-secondary-border: rgba(15, 76, 92, 0.28);
+
+  --ps-danger: #cf4036;
+  --ps-danger-soft: rgba(207, 64, 54, 0.12);
+  --ps-danger-border: rgba(207, 64, 54, 0.34);
+
+  --ps-btn-bg: #093640;
+  --ps-btn-hover: #0e4c5a;
+  --ps-btn-text: #fbf8f2;
+}
+
+:root[data-theme="ink-navy"] {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+
+  /* Theme 2: Ink Navy & Pearl White + Pale Lavender & Neon Pink */
+  --ps-bg-base: #0e183b;
+  --ps-bg-surface: #142152;
+  --ps-bg-surface-alpha: rgba(20, 33, 82, 0.86);
+  --ps-bg-elevated: #1b2b68;
+  --ps-bg-hover: rgba(39, 57, 124, 0.55);
+  --ps-border: #2b3e87;
+  --ps-border-strong: #3d54a8;
+
+  --ps-text-primary: #fafaff;
+  --ps-text-secondary: #e4defe;
+  --ps-text-muted: #aab4de;
+
+  --ps-accent: #d4c5ff;
+  --ps-accent-strong: #bfaaff;
+  --ps-accent-soft: rgba(212, 197, 255, 0.16);
+  --ps-accent-border: rgba(212, 197, 255, 0.42);
+  --ps-accent-contrast: #0e183b;
+
+  --ps-warm: #ff2e93;
+  --ps-warm-light: #ff85c0;
+  --ps-warm-soft: rgba(255, 46, 147, 0.16);
+  --ps-warm-border: rgba(255, 46, 147, 0.45);
+
+  --ps-secondary: #e4d8ff;
+  --ps-secondary-soft: rgba(228, 216, 255, 0.14);
+  --ps-secondary-border: rgba(228, 216, 255, 0.35);
+
+  --ps-danger: #ff3898;
+  --ps-danger-soft: rgba(255, 56, 152, 0.16);
+  --ps-danger-border: rgba(255, 56, 152, 0.45);
+
+  --ps-btn-bg: #ff2e93;
+  --ps-btn-hover: #ff4da6;
+  --ps-btn-text: #ffffff;
+}
+
+:root[data-theme="smokey-gray"] {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+
+  /* Theme 3: Smokey Gray & Powder Blue + Warm Sunset Peach */
+  --ps-bg-base: #2f343d;
+  --ps-bg-surface: #3a404b;
+  --ps-bg-surface-alpha: rgba(58, 64, 75, 0.88);
+  --ps-bg-elevated: #474e5c;
+  --ps-bg-hover: rgba(84, 93, 110, 0.55);
+  --ps-border: #555f70;
+  --ps-border-strong: #6b768b;
+
+  --ps-text-primary: #f5f7fa;
+  --ps-text-secondary: #dce8f5;
+  --ps-text-muted: #b4c0cf;
+
+  --ps-accent: #a7c7e7;
+  --ps-accent-strong: #8eb8e5;
+  --ps-accent-soft: rgba(167, 199, 231, 0.16);
+  --ps-accent-border: rgba(167, 199, 231, 0.42);
+  --ps-accent-contrast: #242931;
+
+  --ps-warm: #ffa37a;
+  --ps-warm-light: #ffc9b0;
+  --ps-warm-soft: rgba(255, 163, 122, 0.16);
+  --ps-warm-border: rgba(255, 163, 122, 0.44);
+
+  --ps-secondary: #bdd6ef;
+  --ps-secondary-soft: rgba(189, 214, 239, 0.14);
+  --ps-secondary-border: rgba(189, 214, 239, 0.36);
+
+  --ps-danger: #ff8575;
+  --ps-danger-soft: rgba(255, 133, 117, 0.16);
+  --ps-danger-border: rgba(255, 133, 117, 0.44);
+
+  --ps-btn-bg: #ffa37a;
+  --ps-btn-hover: #ffb896;
+  --ps-btn-text: #22262e;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--ps-bg-base);
+  color: var(--ps-text-primary);
+}
+
+/* Global semantic surface & text mapping for all PromoShield pages */
+[data-theme] .bg-slate-950 {
+  background-color: var(--ps-bg-base) !important;
+}
+
+[data-theme] .bg-slate-900 {
+  background-color: var(--ps-bg-surface) !important;
+}
+
+[data-theme] .bg-slate-900\/60,
+[data-theme] .bg-slate-900\/80 {
+  background-color: var(--ps-bg-surface-alpha) !important;
+}
+
+[data-theme] .bg-slate-800,
+[data-theme] .bg-slate-800\/80,
+[data-theme] .hover\:bg-slate-800\/60:hover,
+[data-theme] .hover\:bg-slate-800\/40:hover,
+[data-theme] .hover\:bg-slate-800\/30:hover,
+[data-theme] .hover\:bg-slate-800\/20:hover,
+[data-theme] .hover\:bg-slate-700:hover {
+  background-color: var(--ps-bg-elevated) !important;
+}
+
+[data-theme] .hover\:text-slate-200:hover {
+  color: var(--ps-text-primary) !important;
+}
+
+[data-theme] .border-slate-800,
+[data-theme] .border-slate-800\/80,
+[data-theme] .border-slate-800\/60,
+[data-theme] .border-slate-700,
+[data-theme] .border-slate-700\/60,
+[data-theme] .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]),
+[data-theme] .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]),
+[data-theme] .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--ps-border) !important;
+}
+
+[data-theme] .text-slate-100,
+[data-theme] .text-slate-200 {
+  color: var(--ps-text-primary) !important;
+}
+
+[data-theme] .text-slate-300 {
+  color: var(--ps-text-secondary) !important;
+}
+
+[data-theme] .text-slate-400,
+[data-theme] .text-slate-500,
+[data-theme] .placeholder-slate-500::placeholder,
+[data-theme] .placeholder-slate-600::placeholder {
+  color: var(--ps-text-muted) !important;
+}
+
+/* Primary accent slots -> Soft Pearl/Teal (Theme 1) or Pale Lavender (Theme 2) */
+[data-theme] .text-emerald-400,
+[data-theme] .text-emerald-300 {
+  color: var(--ps-accent) !important;
+}
+
+[data-theme] .bg-emerald-400,
+[data-theme] .bg-emerald-500 {
+  background-color: var(--ps-accent) !important;
+}
+
+[data-theme] .bg-emerald-500\/10,
+[data-theme] .bg-emerald-500\/15,
+[data-theme] .bg-emerald-500\/20,
+[data-theme] .bg-emerald-600\/10,
+[data-theme] .bg-emerald-600\/20,
+[data-theme] .bg-emerald-950\/40,
+[data-theme] .bg-emerald-950\/20 {
+  background-color: var(--ps-accent-soft) !important;
+}
+
+[data-theme] .border-emerald-500\/20,
+[data-theme] .border-emerald-500\/30,
+[data-theme] .border-emerald-800\/40,
+[data-theme] .border-emerald-800\/50,
+[data-theme] .border-emerald-800\/60,
+[data-theme] .border-emerald-900\/50 {
+  border-color: var(--ps-accent-border) !important;
+}
+
+[data-theme] .bg-emerald-600 {
+  background-color: var(--ps-btn-bg) !important;
+  color: var(--ps-btn-text) !important;
+}
+
+[data-theme] .hover\:bg-emerald-500:hover {
+  background-color: var(--ps-btn-hover) !important;
+}
+
+[data-theme] .focus\:border-emerald-500:focus {
+  border-color: var(--ps-warm) !important;
+}
+
+[data-theme] .focus\:ring-emerald-500:focus {
+  --tw-ring-color: var(--ps-warm) !important;
+}
+
+/* Warm / Electric signature highlights -> Sunset Peach (Theme 1) or Neon Pink (Theme 2) */
+[data-theme] .text-amber-300,
+[data-theme] .text-amber-400,
+[data-theme] .text-amber-200\/90,
+[data-theme] .text-yellow-400,
+[data-theme] .text-cyan-400 {
+  color: var(--ps-warm) !important;
+}
+
+[data-theme] .bg-amber-500\/10,
+[data-theme] .bg-amber-500\/20,
+[data-theme] .bg-amber-950\/20,
+[data-theme] .bg-yellow-500\/10 {
+  background-color: var(--ps-warm-soft) !important;
+}
+
+[data-theme] .border-amber-500\/20,
+[data-theme] .border-amber-500\/30,
+[data-theme] .border-amber-800\/40 {
+  border-color: var(--ps-warm-border) !important;
+}
+
+/* Secondary / Graph / Lavender highlights */
+[data-theme] .text-purple-400,
+[data-theme] .text-purple-300,
+[data-theme] .text-blue-400 {
+  color: var(--ps-secondary) !important;
+}
+
+[data-theme] .bg-purple-600 {
+  background-color: var(--ps-btn-bg) !important;
+  color: var(--ps-btn-text) !important;
+}
+
+[data-theme] .hover\:bg-purple-500:hover {
+  background-color: var(--ps-btn-hover) !important;
+}
+
+[data-theme] .bg-purple-500\/15 {
+  background-color: var(--ps-secondary-soft) !important;
+}
+
+[data-theme] .border-purple-500\/30,
+[data-theme] .focus\:border-purple-500:focus {
+  border-color: var(--ps-secondary-border) !important;
+}
+
+/* High-Risk / Fraud / Enforcement badges */
+[data-theme] .text-rose-400,
+[data-theme] .text-rose-300,
+[data-theme] .text-rose-500\/90 {
+  color: var(--ps-danger) !important;
+}
+
+[data-theme] .bg-rose-500,
+[data-theme] .bg-rose-600 {
+  background-color: var(--ps-danger) !important;
+  color: var(--ps-btn-text) !important;
+}
+
+[data-theme] .hover\:bg-rose-500:hover {
+  filter: brightness(1.08);
+}
+
+[data-theme] .bg-rose-500\/10,
+[data-theme] .bg-rose-500\/15,
+[data-theme] .bg-rose-500\/20,
+[data-theme] .bg-rose-950\/40 {
+  background-color: var(--ps-danger-soft) !important;
+}
+
+[data-theme] .border-rose-500\/20,
+[data-theme] .border-rose-500\/30,
+[data-theme] .border-rose-800\/60 {
+  border-color: var(--ps-danger-border) !important;
+}
+
+[data-theme] .text-slate-950 {
+  color: var(--ps-btn-text) !important;
+}

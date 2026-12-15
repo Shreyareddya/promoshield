@@ -1,0 +1,237 @@
+{
+  "timestamp": "2026-12-07T04:38:11.737483+00:00",
+  "score_psi": 3.2119,
+  "reference_sample_size": 50000,
+  "production_sample_size": 45290,
+  "feature_drift": [
+    {
+      "feature_name": "transaction_count",
+      "psi_score": 0.0085,
+      "ks_statistic": 0.0326,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "unique_skus",
+      "psi_score": 0.0062,
+      "ks_statistic": 0.031,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "active_days",
+      "psi_score": 0.0598,
+      "ks_statistic": 0.0988,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "transactions_per_active_day",
+      "psi_score": 0.0892,
+      "ks_statistic": 0.1366,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r1_transaction_count",
+      "psi_score": 0.0082,
+      "ks_statistic": 0.0323,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r1_unique_values",
+      "psi_score": 0.0013,
+      "ks_statistic": 0.016,
+      "ks_pvalue": 1e-05,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r3_transaction_count",
+      "psi_score": 0.0084,
+      "ks_statistic": 0.0325,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r3_unique_values",
+      "psi_score": 0.0,
+      "ks_statistic": 0.0022,
+      "ks_pvalue": 0.999801,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r6_transaction_count",
+      "psi_score": 0.011,
+      "ks_statistic": 0.0447,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r6_unique_values",
+      "psi_score": 0.0065,
+      "ks_statistic": 0.0358,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r7_transaction_count",
+      "psi_score": 0.0084,
+      "ks_statistic": 0.0325,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r7_unique_values",
+      "psi_score": 0.0003,
+      "ks_statistic": 0.0149,
+      "ks_pvalue": 5.3e-05,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r8_transaction_count",
+      "psi_score": 0.0106,
+      "ks_statistic": 0.0347,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r8_unique_values",
+      "psi_score": 0.0614,
+      "ks_statistic": 0.0961,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "degree",
+      "psi_score": 0.4177,
+      "ks_statistic": 0.2525,
+      "ks_pvalue": 0.0,
+      "drift_detected": true,
+      "severity": "SEVERE"
+    },
+    {
+      "feature_name": "weighted_degree",
+      "psi_score": 0.4177,
+      "ks_statistic": 0.2525,
+      "ks_pvalue": 0.0,
+      "drift_detected": true,
+      "severity": "SEVERE"
+    },
+    {
+      "feature_name": "r1_degree",
+      "psi_score": 0.0004,
+      "ks_statistic": 0.0195,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r3_degree",
+      "psi_score": 0.0006,
+      "ks_statistic": 0.0007,
+      "ks_pvalue": 1.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r6_degree",
+      "psi_score": 0.2804,
+      "ks_statistic": 0.1888,
+      "ks_pvalue": 0.0,
+      "drift_detected": true,
+      "severity": "SEVERE"
+    },
+    {
+      "feature_name": "r7_degree",
+      "psi_score": 0.0024,
+      "ks_statistic": 0.0243,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "r8_degree",
+      "psi_score": 0.0239,
+      "ks_statistic": 0.0201,
+      "ks_pvalue": 0.0,
+      "drift_detected": false,
+      "severity": "NONE"
+    },
+    {
+      "feature_name": "community_size",
+      "psi_score": 0.5183,
+      "ks_statistic": 0.3148,
+      "ks_pvalue": 0.0,
+      "drift_detected": true,
+      "severity": "SEVERE"
+    }
+  ],
+  "adwin_alerts": [
+    {
+      "stream": "calibrated_risk_score",
+      "detector": "River ADWIN (delta=0.002)",
+      "alert_count": 1,
+      "first_trigger_index": 9631,
+      "phase": "production_batch",
+      "baseline_mean": 0.2111,
+      "current_mean": 0.3541,
+      "severity": "MODERATE"
+    },
+    {
+      "stream": "transaction_count",
+      "detector": "River ADWIN (delta=0.002)",
+      "alert_count": 2,
+      "first_trigger_index": 10527,
+      "phase": "production_batch",
+      "baseline_mean": 7.8338,
+      "current_mean": 6.5386,
+      "severity": "MODERATE"
+    },
+    {
+      "stream": "transactions_per_active_day",
+      "detector": "River ADWIN (delta=0.002)",
+      "alert_count": 2,
+      "first_trigger_index": 10175,
+      "phase": "production_batch",
+      "baseline_mean": 3.8851,
+      "current_mean": 2.5678,
+      "severity": "MODERATE"
+    },
+    {
+      "stream": "degree",
+      "detector": "River ADWIN (delta=0.002)",
+      "alert_count": 2,
+      "first_trigger_index": 10175,
+      "phase": "production_batch",
+      "baseline_mean": 10.4809,
+      "current_mean": 5.5827,
+      "severity": "MODERATE"
+    },
+    {
+      "stream": "r6_degree",
+      "detector": "River ADWIN (delta=0.002)",
+      "alert_count": 2,
+      "first_trigger_index": 10239,
+      "phase": "production_batch",
+      "baseline_mean": 7.3359,
+      "current_mean": 4.096,
+      "severity": "MODERATE"
+    }
+  ],
+  "elapsed_seconds": 9.93
+}

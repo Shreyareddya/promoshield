@@ -1,0 +1,20 @@
+Configuration,Model,Val_PR_AUC,Test_PR_AUC,Val_ROC_AUC,Test_ROC_AUC,Test_Accuracy,Test_F1,Precision@100,Precision@500,Train_Time_Sec
+1. Behavioral Only,Logistic Regression,0.2051,0.2182,0.4913,0.5119,0.4401,0.3122,0.25,0.22,0.19
+1. Behavioral Only,Random Forest,0.2063,0.212,0.4922,0.4991,0.5419,0.2831,0.25,0.216,7.62
+1. Behavioral Only,XGBoost,0.2105,0.2124,0.4961,0.5056,0.4929,0.3077,0.2,0.204,3.88
+2. Ground-Truth edge.csv Graph Only (OOF),Logistic Regression,0.638,0.6335,0.8324,0.8296,0.7919,0.5692,0.97,0.868,0.12
+2. Ground-Truth edge.csv Graph Only (OOF),Random Forest,0.7202,0.7238,0.8713,0.8734,0.8396,0.64,0.97,0.934,7.04
+2. Ground-Truth edge.csv Graph Only (OOF),XGBoost,0.732,0.7295,0.8775,0.8756,0.8187,0.6324,0.97,0.944,1.92
+3. Corrected Context Graph Only (OOF),Logistic Regression,0.2142,0.2105,0.5041,0.4992,0.7053,0.1675,0.18,0.198,0.04
+3. Corrected Context Graph Only (OOF),Random Forest,0.209,0.2111,0.4916,0.5012,0.7527,0.0936,0.19,0.19,3.27
+3. Corrected Context Graph Only (OOF),XGBoost,0.2132,0.2097,0.5028,0.4958,0.7304,0.1259,0.2,0.188,1.85
+4. Combined (Behavioral + Corrected Context Graph),Logistic Regression,0.2112,0.2153,0.4982,0.5113,0.4832,0.3163,0.18,0.216,0.15
+4. Combined (Behavioral + Corrected Context Graph),Random Forest,0.2043,0.2161,0.4884,0.5093,0.5879,0.277,0.26,0.218,4.39
+4. Combined (Behavioral + Corrected Context Graph),XGBoost,0.2112,0.2147,0.4981,0.5044,0.534,0.2866,0.24,0.226,2.4
+"5. Primary PromoShield (Behavioral + edge.csv, OOF)",Logistic Regression,0.6369,0.6325,0.831,0.829,0.7922,0.5694,0.97,0.866,0.17
+"5. Primary PromoShield (Behavioral + edge.csv, OOF)",Random Forest,0.6983,0.7046,0.8661,0.8642,0.8255,0.6249,1.0,0.914,7.65
+"5. Primary PromoShield (Behavioral + edge.csv, OOF)",XGBoost,0.7231,0.7217,0.8731,0.8709,0.8148,0.6256,0.97,0.936,2.46
+6. Primary PromoShield (Naive Leaked),Logistic Regression,0.7125,0.7008,0.8841,0.8777,0.8138,0.6156,0.98,0.918,0.19
+6. Primary PromoShield (Naive Leaked),Random Forest,0.7407,0.7324,0.8995,0.8946,0.8314,0.6477,0.97,0.924,4.68
+6. Primary PromoShield (Naive Leaked),XGBoost,0.7562,0.7442,0.9054,0.899,0.8057,0.6364,0.99,0.936,2.15
+0. Historical Colab Baseline (Faulty Unconditioned Graph),XGBoost,0.2282,0.225,0.511,0.509,0.461,0.285,0.23,0.224,0.0

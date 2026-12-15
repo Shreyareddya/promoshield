@@ -1,0 +1,16 @@
+.git
+.pytest_cache
+__pycache__
+*.pyc
+.venv
+venv
+node_modules
+frontend/node_modules
+frontend/dist
+data
+promo_dashboard/data
+catboost_info
+*.zip
+*.pdf
+scratch
+notebooks

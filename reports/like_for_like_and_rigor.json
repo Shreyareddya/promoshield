@@ -1,0 +1,794 @@
+{
+  "like_for_like": [
+    {
+      "model": "PromoGuardian (Base Paper Table 3, Reported)",
+      "evaluation_regime": "PPA Full (1.68% fraud + sampled unlabeled)",
+      "threshold": null,
+      "precision": 0.9107,
+      "recall": 0.6992,
+      "f1": 0.7911,
+      "accuracy": 0.9923,
+      "pr_auc": null,
+      "roc_auc": null,
+      "precision_at_100": null
+    },
+    {
+      "model": "FRAUDAR-Style Dense Peeling (Our Split)",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.5,
+      "precision": 0.2596,
+      "recall": 0.6555,
+      "f1": 0.3719,
+      "accuracy": 0.5328,
+      "pr_auc": 0.3583,
+      "roc_auc": 0.6297,
+      "precision_at_100": 0.67
+    },
+    {
+      "model": "GraphSAGE (PyG 2-Layer, Train-Norm) @ 0.50",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.5,
+      "precision": 0.3494,
+      "recall": 0.7195,
+      "f1": 0.4704,
+      "accuracy": 0.6581,
+      "pr_auc": 0.4723,
+      "roc_auc": 0.7512,
+      "precision_at_100": 0.91
+    },
+    {
+      "model": "GraphSAGE (PyG 2-Layer, Train-Norm) @ Val-F1*",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.5501,
+      "precision": 0.3707,
+      "recall": 0.646,
+      "f1": 0.4711,
+      "accuracy": 0.6939,
+      "pr_auc": 0.4723,
+      "roc_auc": 0.7512,
+      "precision_at_100": 0.91
+    },
+    {
+      "model": "GAT (PyG 2-Layer Multi-Head, Train-Norm) @ 0.50",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.5,
+      "precision": 0.3505,
+      "recall": 0.6405,
+      "f1": 0.4531,
+      "accuracy": 0.6736,
+      "pr_auc": 0.4624,
+      "roc_auc": 0.7373,
+      "precision_at_100": 0.86
+    },
+    {
+      "model": "GAT (PyG 2-Layer Multi-Head, Train-Norm) @ Val-F1*",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.4276,
+      "precision": 0.3234,
+      "recall": 0.7625,
+      "f1": 0.4542,
+      "accuracy": 0.6133,
+      "pr_auc": 0.4624,
+      "roc_auc": 0.7373,
+      "precision_at_100": 0.86
+    },
+    {
+      "model": "PromoShield Calibrated XGB @ 0.50",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.5,
+      "precision": 0.7759,
+      "recall": 0.509,
+      "f1": 0.6147,
+      "accuracy": 0.8654,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    },
+    {
+      "model": "PromoShield Calibrated XGB @ Val-F1*",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.3333,
+      "precision": 0.6349,
+      "recall": 0.6565,
+      "f1": 0.6455,
+      "accuracy": 0.8478,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    },
+    {
+      "model": "PromoShield Calibrated XGB @ Cost-Opt (0.0909)",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.0909,
+      "precision": 0.3252,
+      "recall": 0.9365,
+      "f1": 0.4828,
+      "accuracy": 0.5766,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    },
+    {
+      "model": "PromoShield Stacking+GNN (55 feats) @ 0.50",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.5,
+      "precision": 0.5274,
+      "recall": 0.75,
+      "f1": 0.6193,
+      "accuracy": 0.8054,
+      "pr_auc": 0.7262,
+      "roc_auc": 0.8729,
+      "precision_at_100": 1.0
+    },
+    {
+      "model": "PromoShield Stacking+GNN (55 feats) @ Val-F1*",
+      "evaluation_regime": "Frozen Stratified Test (21.11% fraud)",
+      "threshold": 0.6328,
+      "precision": 0.6008,
+      "recall": 0.6855,
+      "f1": 0.6404,
+      "accuracy": 0.8375,
+      "pr_auc": 0.7262,
+      "roc_auc": 0.8729,
+      "precision_at_100": 1.0
+    },
+    {
+      "model": "PromoShield Chronological OOT (Calibrated XGB) @ 0.50",
+      "evaluation_regime": "Chronological OOT (May 13-20 -> May 20-28)",
+      "threshold": 0.5,
+      "precision": 0.7491,
+      "recall": 0.545,
+      "f1": 0.631,
+      "accuracy": 0.8655,
+      "pr_auc": 0.7039,
+      "roc_auc": 0.8666,
+      "precision_at_100": 0.97
+    },
+    {
+      "model": "PromoShield Chronological OOT (Calibrated XGB) @ Val-F1*",
+      "evaluation_regime": "Chronological OOT (May 13-20 -> May 20-28)",
+      "threshold": 0.3333,
+      "precision": 0.625,
+      "recall": 0.66,
+      "f1": 0.642,
+      "accuracy": 0.8447,
+      "pr_auc": 0.7039,
+      "roc_auc": 0.8666,
+      "precision_at_100": 0.97
+    },
+    {
+      "model": "PromoShield Chronological OOT (Calibrated XGB) @ Cost-Opt (0.0909)",
+      "evaluation_regime": "Chronological OOT (May 13-20 -> May 20-28)",
+      "threshold": 0.0909,
+      "precision": 0.3295,
+      "recall": 0.9305,
+      "f1": 0.4867,
+      "accuracy": 0.5857,
+      "pr_auc": 0.7039,
+      "roc_auc": 0.8666,
+      "precision_at_100": 0.97
+    }
+  ],
+  "cost_sensitivity": [
+    {
+      "cost_ratio_fn_fp": "2:1",
+      "c_fn_usd": 20.0,
+      "c_fp_usd": 10.0,
+      "optimal_threshold": 0.3333,
+      "flagged_pct": 21.82,
+      "tp": 1313,
+      "fp": 755,
+      "fn": 687,
+      "net_savings_usd": 5580.0,
+      "threshold": 0.3333,
+      "precision": 0.6349,
+      "recall": 0.6565,
+      "f1": 0.6455,
+      "accuracy": 0.8478,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    },
+    {
+      "cost_ratio_fn_fp": "5:1",
+      "c_fn_usd": 50.0,
+      "c_fp_usd": 10.0,
+      "optimal_threshold": 0.1667,
+      "flagged_pct": 38.42,
+      "tp": 1639,
+      "fp": 2002,
+      "fn": 361,
+      "net_savings_usd": 45540.0,
+      "threshold": 0.1667,
+      "precision": 0.4502,
+      "recall": 0.8195,
+      "f1": 0.5811,
+      "accuracy": 0.7507,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    },
+    {
+      "cost_ratio_fn_fp": "10:1",
+      "c_fn_usd": 100.0,
+      "c_fp_usd": 10.0,
+      "optimal_threshold": 0.0909,
+      "flagged_pct": 60.77,
+      "tp": 1873,
+      "fp": 3886,
+      "fn": 127,
+      "net_savings_usd": 129710.0,
+      "threshold": 0.0909,
+      "precision": 0.3252,
+      "recall": 0.9365,
+      "f1": 0.4828,
+      "accuracy": 0.5766,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    },
+    {
+      "cost_ratio_fn_fp": "15:1",
+      "c_fn_usd": 150.0,
+      "c_fp_usd": 10.0,
+      "optimal_threshold": 0.0625,
+      "flagged_pct": 60.79,
+      "tp": 1873,
+      "fp": 3888,
+      "fn": 127,
+      "net_savings_usd": 223340.0,
+      "threshold": 0.0625,
+      "precision": 0.3251,
+      "recall": 0.9365,
+      "f1": 0.4827,
+      "accuracy": 0.5763,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    },
+    {
+      "cost_ratio_fn_fp": "20:1",
+      "c_fn_usd": 200.0,
+      "c_fp_usd": 10.0,
+      "optimal_threshold": 0.0476,
+      "flagged_pct": 71.42,
+      "tp": 1942,
+      "fp": 4826,
+      "fn": 58,
+      "net_savings_usd": 320720.0,
+      "threshold": 0.0476,
+      "precision": 0.2869,
+      "recall": 0.971,
+      "f1": 0.443,
+      "accuracy": 0.4846,
+      "pr_auc": 0.7082,
+      "roc_auc": 0.8706,
+      "precision_at_100": 0.99
+    }
+  ],
+  "multi_seed": {
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "summary": [
+      {
+        "model": "Behavioral Only (XGBoost)",
+        "num_seeds": 5,
+        "pr_auc_mean": 0.2108,
+        "pr_auc_std": 0.0031,
+        "roc_auc_mean": 0.5018,
+        "roc_auc_std": 0.006,
+        "f1_mean": 0.3071,
+        "f1_std": 0.0041,
+        "precision_mean": 0.212,
+        "precision_std": 0.0038,
+        "recall_mean": 0.5568,
+        "recall_std": 0.0075,
+        "precision_at_100_mean": 0.16,
+        "precision_at_100_std": 0.0354
+      },
+      {
+        "model": "PromoShield Logistic Regression (OOF)",
+        "num_seeds": 5,
+        "pr_auc_mean": 0.6601,
+        "pr_auc_std": 0.0051,
+        "roc_auc_mean": 0.8524,
+        "roc_auc_std": 0.0037,
+        "f1_mean": 0.5941,
+        "f1_std": 0.0033,
+        "precision_mean": 0.4963,
+        "precision_std": 0.0028,
+        "recall_mean": 0.7399,
+        "recall_std": 0.0105,
+        "precision_at_100_mean": 0.984,
+        "precision_at_100_std": 0.0114
+      },
+      {
+        "model": "PromoShield Random Forest (OOF)",
+        "num_seeds": 5,
+        "pr_auc_mean": 0.7001,
+        "pr_auc_std": 0.0081,
+        "roc_auc_mean": 0.8657,
+        "roc_auc_std": 0.0055,
+        "f1_mean": 0.6318,
+        "f1_std": 0.007,
+        "precision_mean": 0.6137,
+        "precision_std": 0.0092,
+        "recall_mean": 0.6512,
+        "recall_std": 0.0069,
+        "precision_at_100_mean": 0.982,
+        "precision_at_100_std": 0.013
+      },
+      {
+        "model": "PromoShield XGBoost (OOF+GNN)",
+        "num_seeds": 5,
+        "pr_auc_mean": 0.7355,
+        "pr_auc_std": 0.0122,
+        "roc_auc_mean": 0.8782,
+        "roc_auc_std": 0.0065,
+        "f1_mean": 0.6338,
+        "f1_std": 0.0083,
+        "precision_mean": 0.5554,
+        "precision_std": 0.0063,
+        "recall_mean": 0.738,
+        "recall_std": 0.0133,
+        "precision_at_100_mean": 0.984,
+        "precision_at_100_std": 0.0114
+      },
+      {
+        "model": "PromoShield LightGBM (OOF+GNN)",
+        "num_seeds": 5,
+        "pr_auc_mean": 0.737,
+        "pr_auc_std": 0.0112,
+        "roc_auc_mean": 0.8786,
+        "roc_auc_std": 0.0064,
+        "f1_mean": 0.6333,
+        "f1_std": 0.0086,
+        "precision_mean": 0.5492,
+        "precision_std": 0.0056,
+        "recall_mean": 0.748,
+        "recall_std": 0.0147,
+        "precision_at_100_mean": 0.996,
+        "precision_at_100_std": 0.0055
+      },
+      {
+        "model": "PromoShield CatBoost (OOF+GNN)",
+        "num_seeds": 5,
+        "pr_auc_mean": 0.7255,
+        "pr_auc_std": 0.0121,
+        "roc_auc_mean": 0.8778,
+        "roc_auc_std": 0.0062,
+        "f1_mean": 0.63,
+        "f1_std": 0.0063,
+        "precision_mean": 0.5386,
+        "precision_std": 0.0049,
+        "recall_mean": 0.7588,
+        "recall_std": 0.0162,
+        "precision_at_100_mean": 0.988,
+        "precision_at_100_std": 0.0084
+      },
+      {
+        "model": "PromoShield Stacking Ensemble (OOF+GNN)",
+        "num_seeds": 5,
+        "pr_auc_mean": 0.7377,
+        "pr_auc_std": 0.0116,
+        "roc_auc_mean": 0.8795,
+        "roc_auc_std": 0.0064,
+        "f1_mean": 0.629,
+        "f1_std": 0.0089,
+        "precision_mean": 0.5325,
+        "precision_std": 0.0063,
+        "recall_mean": 0.7683,
+        "recall_std": 0.0167,
+        "precision_at_100_mean": 0.996,
+        "precision_at_100_std": 0.0055
+      }
+    ],
+    "raw_runs": {
+      "Behavioral Only (XGBoost)": [
+        {
+          "threshold": 0.5,
+          "precision": 0.2123,
+          "recall": 0.557,
+          "f1": 0.3074,
+          "accuracy": 0.4704,
+          "pr_auc": 0.2147,
+          "roc_auc": 0.5065,
+          "precision_at_100": 0.2
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.2078,
+          "recall": 0.5612,
+          "f1": 0.3033,
+          "accuracy": 0.4555,
+          "pr_auc": 0.2067,
+          "roc_auc": 0.4946,
+          "precision_at_100": 0.12
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.2161,
+          "recall": 0.5662,
+          "f1": 0.3128,
+          "accuracy": 0.4746,
+          "pr_auc": 0.2121,
+          "roc_auc": 0.5044,
+          "precision_at_100": 0.16
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.2153,
+          "recall": 0.5467,
+          "f1": 0.309,
+          "accuracy": 0.4836,
+          "pr_auc": 0.2115,
+          "roc_auc": 0.5075,
+          "precision_at_100": 0.13
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.2086,
+          "recall": 0.5527,
+          "f1": 0.3029,
+          "accuracy": 0.4628,
+          "pr_auc": 0.2089,
+          "roc_auc": 0.4961,
+          "precision_at_100": 0.19
+        }
+      ],
+      "PromoShield Logistic Regression (OOF)": [
+        {
+          "threshold": 0.5,
+          "precision": 0.4995,
+          "recall": 0.738,
+          "f1": 0.5958,
+          "accuracy": 0.7886,
+          "pr_auc": 0.6582,
+          "roc_auc": 0.8484,
+          "precision_at_100": 0.99
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.4919,
+          "recall": 0.7481,
+          "f1": 0.5936,
+          "accuracy": 0.7837,
+          "pr_auc": 0.6621,
+          "roc_auc": 0.8551,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.4969,
+          "recall": 0.7256,
+          "f1": 0.5899,
+          "accuracy": 0.787,
+          "pr_auc": 0.6521,
+          "roc_auc": 0.8484,
+          "precision_at_100": 0.98
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.496,
+          "recall": 0.7356,
+          "f1": 0.5925,
+          "accuracy": 0.7863,
+          "pr_auc": 0.6638,
+          "roc_auc": 0.8538,
+          "precision_at_100": 0.98
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.497,
+          "recall": 0.7521,
+          "f1": 0.5985,
+          "accuracy": 0.787,
+          "pr_auc": 0.6645,
+          "roc_auc": 0.8561,
+          "precision_at_100": 0.97
+        }
+      ],
+      "PromoShield Random Forest (OOF)": [
+        {
+          "threshold": 0.5,
+          "precision": 0.6036,
+          "recall": 0.648,
+          "f1": 0.625,
+          "accuracy": 0.8359,
+          "pr_auc": 0.691,
+          "roc_auc": 0.8605,
+          "precision_at_100": 0.98
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.6264,
+          "recall": 0.6552,
+          "f1": 0.6404,
+          "accuracy": 0.8447,
+          "pr_auc": 0.7035,
+          "roc_auc": 0.8697,
+          "precision_at_100": 0.97
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.6116,
+          "recall": 0.6407,
+          "f1": 0.6258,
+          "accuracy": 0.8382,
+          "pr_auc": 0.6928,
+          "roc_auc": 0.859,
+          "precision_at_100": 0.97
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.6193,
+          "recall": 0.6577,
+          "f1": 0.6379,
+          "accuracy": 0.8424,
+          "pr_auc": 0.7104,
+          "roc_auc": 0.8686,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.6077,
+          "recall": 0.6542,
+          "f1": 0.6301,
+          "accuracy": 0.8378,
+          "pr_auc": 0.7029,
+          "roc_auc": 0.8706,
+          "precision_at_100": 0.99
+        }
+      ],
+      "PromoShield XGBoost (OOF+GNN)": [
+        {
+          "threshold": 0.5,
+          "precision": 0.5486,
+          "recall": 0.7285,
+          "f1": 0.6259,
+          "accuracy": 0.8162,
+          "pr_auc": 0.7245,
+          "roc_auc": 0.8717,
+          "precision_at_100": 0.98
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5655,
+          "recall": 0.7526,
+          "f1": 0.6458,
+          "accuracy": 0.8257,
+          "pr_auc": 0.7478,
+          "roc_auc": 0.8854,
+          "precision_at_100": 0.97
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5529,
+          "recall": 0.7211,
+          "f1": 0.6259,
+          "accuracy": 0.818,
+          "pr_auc": 0.7217,
+          "roc_auc": 0.8709,
+          "precision_at_100": 0.98
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5567,
+          "recall": 0.7386,
+          "f1": 0.6349,
+          "accuracy": 0.8206,
+          "pr_auc": 0.7469,
+          "roc_auc": 0.8824,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5535,
+          "recall": 0.7491,
+          "f1": 0.6367,
+          "accuracy": 0.8195,
+          "pr_auc": 0.7368,
+          "roc_auc": 0.8804,
+          "precision_at_100": 0.99
+        }
+      ],
+      "PromoShield LightGBM (OOF+GNN)": [
+        {
+          "threshold": 0.5,
+          "precision": 0.543,
+          "recall": 0.736,
+          "f1": 0.6249,
+          "accuracy": 0.8135,
+          "pr_auc": 0.7264,
+          "roc_auc": 0.8721,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.556,
+          "recall": 0.7616,
+          "f1": 0.6428,
+          "accuracy": 0.8213,
+          "pr_auc": 0.7485,
+          "roc_auc": 0.8852,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5444,
+          "recall": 0.7296,
+          "f1": 0.6235,
+          "accuracy": 0.814,
+          "pr_auc": 0.7242,
+          "roc_auc": 0.8715,
+          "precision_at_100": 0.99
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5532,
+          "recall": 0.7511,
+          "f1": 0.6371,
+          "accuracy": 0.8194,
+          "pr_auc": 0.7461,
+          "roc_auc": 0.8831,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5494,
+          "recall": 0.7616,
+          "f1": 0.6383,
+          "accuracy": 0.8178,
+          "pr_auc": 0.7397,
+          "roc_auc": 0.8813,
+          "precision_at_100": 0.99
+        }
+      ],
+      "PromoShield CatBoost (OOF+GNN)": [
+        {
+          "threshold": 0.5,
+          "precision": 0.5396,
+          "recall": 0.743,
+          "f1": 0.6252,
+          "accuracy": 0.812,
+          "pr_auc": 0.7145,
+          "roc_auc": 0.8712,
+          "precision_at_100": 0.99
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.542,
+          "recall": 0.7766,
+          "f1": 0.6385,
+          "accuracy": 0.8143,
+          "pr_auc": 0.7342,
+          "roc_auc": 0.8837,
+          "precision_at_100": 0.98
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5383,
+          "recall": 0.7406,
+          "f1": 0.6235,
+          "accuracy": 0.8111,
+          "pr_auc": 0.7117,
+          "roc_auc": 0.871,
+          "precision_at_100": 0.98
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5426,
+          "recall": 0.7636,
+          "f1": 0.6344,
+          "accuracy": 0.8142,
+          "pr_auc": 0.7393,
+          "roc_auc": 0.8823,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5305,
+          "recall": 0.7701,
+          "f1": 0.6282,
+          "accuracy": 0.8075,
+          "pr_auc": 0.7278,
+          "roc_auc": 0.8808,
+          "precision_at_100": 0.99
+        }
+      ],
+      "PromoShield Stacking Ensemble (OOF+GNN)": [
+        {
+          "threshold": 0.5,
+          "precision": 0.5247,
+          "recall": 0.7545,
+          "f1": 0.6189,
+          "accuracy": 0.8039,
+          "pr_auc": 0.7268,
+          "roc_auc": 0.873,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5408,
+          "recall": 0.7846,
+          "f1": 0.6403,
+          "accuracy": 0.8139,
+          "pr_auc": 0.7487,
+          "roc_auc": 0.8861,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5307,
+          "recall": 0.7481,
+          "f1": 0.6209,
+          "accuracy": 0.8071,
+          "pr_auc": 0.7244,
+          "roc_auc": 0.8724,
+          "precision_at_100": 0.99
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5367,
+          "recall": 0.7701,
+          "f1": 0.6326,
+          "accuracy": 0.8111,
+          "pr_auc": 0.7485,
+          "roc_auc": 0.8838,
+          "precision_at_100": 1.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5297,
+          "recall": 0.7841,
+          "f1": 0.6323,
+          "accuracy": 0.8074,
+          "pr_auc": 0.7399,
+          "roc_auc": 0.8822,
+          "precision_at_100": 0.99
+        }
+      ]
+    }
+  },
+  "api_latency": {
+    "benchmarks": [
+      {
+        "endpoint": "GET /users/2/score",
+        "requests": 50,
+        "mean_ms": 223.7,
+        "p50_ms": 223.0,
+        "p95_ms": 246.09,
+        "throughput_rps": 4.47
+      },
+      {
+        "endpoint": "GET /users/2/explanation",
+        "requests": 50,
+        "mean_ms": 561.92,
+        "p50_ms": 449.42,
+        "p95_ms": 963.58,
+        "throughput_rps": 1.78
+      },
+      {
+        "endpoint": "GET /communities/3257614/graph",
+        "requests": 50,
+        "mean_ms": 307.36,
+        "p50_ms": 328.88,
+        "p95_ms": 380.17,
+        "throughput_rps": 3.25
+      },
+      {
+        "endpoint": "GET /triage?top_n=25",
+        "requests": 50,
+        "mean_ms": 343.32,
+        "p50_ms": 320.56,
+        "p95_ms": 474.06,
+        "throughput_rps": 2.91
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+model,evaluation_regime,threshold,precision,recall,f1,accuracy,pr_auc,roc_auc,precision_at_100
+"PromoGuardian (Base Paper Table 3, Reported)",PPA Full (1.68% fraud + sampled unlabeled),,0.9107,0.6992,0.7911,0.9923,,,
+FRAUDAR-Style Dense Peeling (Our Split),Frozen Stratified Test (21.11% fraud),0.5,0.2596,0.6555,0.3719,0.5328,0.3583,0.6297,0.67
+"GraphSAGE (PyG 2-Layer, Train-Norm) @ 0.50",Frozen Stratified Test (21.11% fraud),0.5,0.3494,0.7195,0.4704,0.6581,0.4723,0.7512,0.91
+"GraphSAGE (PyG 2-Layer, Train-Norm) @ Val-F1*",Frozen Stratified Test (21.11% fraud),0.5501,0.3707,0.646,0.4711,0.6939,0.4723,0.7512,0.91
+"GAT (PyG 2-Layer Multi-Head, Train-Norm) @ 0.50",Frozen Stratified Test (21.11% fraud),0.5,0.3505,0.6405,0.4531,0.6736,0.4624,0.7373,0.86
+"GAT (PyG 2-Layer Multi-Head, Train-Norm) @ Val-F1*",Frozen Stratified Test (21.11% fraud),0.4276,0.3234,0.7625,0.4542,0.6133,0.4624,0.7373,0.86
+PromoShield Calibrated XGB @ 0.50,Frozen Stratified Test (21.11% fraud),0.5,0.7759,0.509,0.6147,0.8654,0.7082,0.8706,0.99
+PromoShield Calibrated XGB @ Val-F1*,Frozen Stratified Test (21.11% fraud),0.3333,0.6349,0.6565,0.6455,0.8478,0.7082,0.8706,0.99
+PromoShield Calibrated XGB @ Cost-Opt (0.0909),Frozen Stratified Test (21.11% fraud),0.0909,0.3252,0.9365,0.4828,0.5766,0.7082,0.8706,0.99
+PromoShield Stacking+GNN (55 feats) @ 0.50,Frozen Stratified Test (21.11% fraud),0.5,0.5274,0.75,0.6193,0.8054,0.7262,0.8729,1.0
+PromoShield Stacking+GNN (55 feats) @ Val-F1*,Frozen Stratified Test (21.11% fraud),0.6328,0.6008,0.6855,0.6404,0.8375,0.7262,0.8729,1.0
+PromoShield Chronological OOT (Calibrated XGB) @ 0.50,Chronological OOT (May 13-20 -> May 20-28),0.5,0.7491,0.545,0.631,0.8655,0.7039,0.8666,0.97
+PromoShield Chronological OOT (Calibrated XGB) @ Val-F1*,Chronological OOT (May 13-20 -> May 20-28),0.3333,0.625,0.66,0.642,0.8447,0.7039,0.8666,0.97
+PromoShield Chronological OOT (Calibrated XGB) @ Cost-Opt (0.0909),Chronological OOT (May 13-20 -> May 20-28),0.0909,0.3295,0.9305,0.4867,0.5857,0.7039,0.8666,0.97

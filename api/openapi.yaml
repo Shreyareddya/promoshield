@@ -1,0 +1,449 @@
+openapi: 3.1.0
+info:
+  title: PromoShield Detection & Agentic Investigation API
+  description: Contract-first specification for PromoShield Promotion Abuse Platform.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000
+    description: Local FastAPI Backend
+
+paths:
+  /health:
+    get:
+      summary: System Health Check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /model/info:
+    get:
+      summary: Active Model Metadata and Metrics
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelInfoResponse'
+
+  /users/{id}:
+    get:
+      summary: User Profile and Behavioral Statistics
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: User Profile Details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfileResponse'
+
+  /users/{id}/score:
+    get:
+      summary: Calibrated Fraud Risk Probability
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Risk Score Object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserScoreResponse'
+
+  /users/{id}/explanation:
+    get:
+      summary: SHAP Top-K Feature Explanations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: SHAP Attributions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserExplanationResponse'
+
+  /communities/{id}:
+    get:
+      summary: Community Overview & Train-Only Prior
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Community Report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommunityReportResponse'
+
+  /communities/{id}/graph:
+    get:
+      summary: Subgraph Topology for Cytoscape.js
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Nodes and Edges
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommunityGraphResponse'
+
+  /triage:
+    get:
+      summary: Batch-Ranked Risky Users/Communities
+      parameters:
+        - name: top_n
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: Ranked Triage List
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TriageResponse'
+
+  /investigate:
+    post:
+      summary: Trigger Agent Investigation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvestigateRequest'
+      responses:
+        '200':
+          description: Case Dispatched
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvestigateResponse'
+
+  /cases/{case_id}:
+    get:
+      summary: Complete Verified Case File
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Full Case Record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseFileResponse'
+
+  /review-queue:
+    get:
+      summary: Cases Awaiting Human Review
+      responses:
+        '200':
+          description: Review Queue List
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReviewQueueItem'
+
+  /review-queue/{id}/decision:
+    post:
+      summary: Submit Human Verdict
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecisionRequest'
+      responses:
+        '200':
+          description: Decision Saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDecisionResponse'
+
+  /monitoring/drift:
+    get:
+      summary: PSI, KS, and ADWIN Drift Detection Metrics
+      responses:
+        '200':
+          description: Drift Analytics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitoringDriftResponse'
+
+  /evaluation/summary:
+    get:
+      summary: Model Baselines and Leakage Delta Metrics
+      responses:
+        '200':
+          description: Evaluation Matrix
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvaluationSummaryResponse'
+
+  /audit-log:
+    get:
+      summary: Audit Trail of Tool Calls and Decisions
+      responses:
+        '200':
+          description: Audit Log Entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditLogItem'
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status: { type: string }
+        version: { type: string }
+        timestamp: { type: string }
+
+    ModelInfoResponse:
+      type: object
+      properties:
+        model_version: { type: string }
+        model_type: { type: string }
+        feature_count: { type: integer }
+        features: { type: array, items: { type: string } }
+        is_calibrated: { type: boolean }
+        validation_pr_auc: { type: number }
+        validation_roc_auc: { type: number }
+        operating_threshold: { type: number }
+
+    UserProfileResponse:
+      type: object
+      properties:
+        user_id: { type: integer }
+        degree: { type: integer }
+        community_id: { type: integer }
+        transaction_count: { type: integer }
+        unique_skus: { type: integer }
+        active_days: { type: integer }
+        transactions_per_active_day: { type: number }
+        r1_tx_count: { type: integer }
+        r3_tx_count: { type: integer }
+        r6_tx_count: { type: integer }
+        r7_tx_count: { type: integer }
+        r8_tx_count: { type: integer }
+        relation_diversity: { type: integer }
+
+    UserScoreResponse:
+      type: object
+      properties:
+        user_id: { type: integer }
+        calibrated_risk_score: { type: number }
+        raw_probability: { type: number }
+        risk_tier: { type: string, enum: ["LOW", "MEDIUM", "HIGH", "CRITICAL"] }
+        model_version: { type: string }
+        uncertainty_std: { type: number }
+        calibration_note: { type: string }
+
+    UserExplanationResponse:
+      type: object
+      properties:
+        user_id: { type: integer }
+        base_value: { type: number }
+        risk_score: { type: number }
+        top_contributions:
+          type: array
+          items:
+            type: object
+            properties:
+              feature: { type: string }
+              value: { type: number }
+              shap_value: { type: number }
+              direction: { type: string, enum: ["increases_risk", "decreases_risk"] }
+
+    CommunityReportResponse:
+      type: object
+      properties:
+        community_id: { type: integer }
+        size: { type: integer }
+        train_labeled_count: { type: integer }
+        train_fraud_rate: { type: number }
+        density: { type: number }
+        top_members: { type: array, items: { type: integer } }
+        hub_nodes: { type: array, items: { type: integer } }
+
+    CommunityGraphResponse:
+      type: object
+      properties:
+        community_id: { type: integer }
+        node_count: { type: integer }
+        edge_count: { type: integer }
+        nodes:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              label: { type: string }
+              degree: { type: integer }
+              risk_score: { type: number }
+              is_fraud: { type: boolean }
+        edges:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              source: { type: string }
+              target: { type: string }
+              weight: { type: number }
+              relation_types: { type: integer }
+
+    TriageResponse:
+      type: object
+      properties:
+        total_ranked: { type: integer }
+        users:
+          type: array
+          items:
+            type: object
+            properties:
+              user_id: { type: integer }
+              community_id: { type: integer }
+              calibrated_risk_score: { type: number }
+              risk_tier: { type: string }
+              degree: { type: integer }
+              transaction_count: { type: integer }
+              recommended_action: { type: string }
+
+    InvestigateRequest:
+      type: object
+      properties:
+        target_type: { type: string, enum: ["user", "community"] }
+        target_id: { type: integer }
+        priority: { type: string, enum: ["normal", "high", "urgent"] }
+
+    InvestigateResponse:
+      type: object
+      properties:
+        case_id: { type: string }
+        target_id: { type: integer }
+        status: { type: string }
+        stream_url: { type: string }
+
+    CaseFileResponse:
+      type: object
+      properties:
+        case_id: { type: string }
+        user_id: { type: integer }
+        created_at: { type: string }
+        status: { type: string }
+        risk_score: { type: number }
+        model_version: { type: string }
+        narrative:
+          type: object
+          properties:
+            summary: { type: string }
+            behavior_analysis: { type: string }
+            graph_collusion_analysis: { type: string }
+            policy_violations: { type: array, items: { type: string } }
+            critic_verdict: { type: string }
+            groundedness_score: { type: number }
+            evidence_citations: { type: array, items: { type: object } }
+        recommended_action: { type: string }
+        human_verdict: { type: string }
+        human_notes: { type: string }
+
+    ReviewQueueItem:
+      type: object
+      properties:
+        queue_id: { type: string }
+        case_id: { type: string }
+        user_id: { type: integer }
+        risk_score: { type: number }
+        recommended_action: { type: string }
+        top_flags: { type: array, items: { type: string } }
+        submitted_at: { type: string }
+        status: { type: string }
+
+    ReviewDecisionRequest:
+      type: object
+      properties:
+        decision: { type: string, enum: ["APPROVE_RESTRICTION", "DISMISS", "ESCALATE"] }
+        reviewer_notes: { type: string }
+        reviewer_id: { type: string }
+
+    ReviewDecisionResponse:
+      type: object
+      properties:
+        queue_id: { type: string }
+        status: { type: string }
+        decided_at: { type: string }
+
+    MonitoringDriftResponse:
+      type: object
+      properties:
+        timestamp: { type: string }
+        score_psi: { type: number }
+        feature_drift: { type: array, items: { type: object } }
+        adwin_alerts: { type: array, items: { type: object } }
+
+    EvaluationSummaryResponse:
+      type: object
+      properties:
+        baseline_matrix: { type: array, items: { type: object } }
+        leakage_delta_table: { type: array, items: { type: object } }
+        agent_evaluation: { type: object }
+
+    AuditLogItem:
+      type: object
+      properties:
+        id: { type: string }
+        timestamp: { type: string }
+        agent_name: { type: string }
+        tool_called: { type: string }
+        arguments: { type: object }
+        output_summary: { type: string }
+        case_id: { type: string }

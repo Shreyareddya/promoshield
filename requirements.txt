@@ -1,0 +1,48 @@
+# PromoShield: Core ML, Graph & Agent Dependencies
+# Compatible with Python 3.13 on Windows AMD64
+
+# Core Numerical & Data Processing
+numpy>=2.2.0
+pandas>=2.2.0
+scipy>=1.15.0
+duckdb>=1.1.0
+pyarrow>=18.0.0
+
+# Graph Processing & Community Detection
+networkx>=3.4.0
+python-louvain>=0.16
+
+# Machine Learning & Gradient Boosting
+scikit-learn>=1.6.0
+xgboost>=3.0.0
+lightgbm>=4.5.0
+catboost>=1.2.10
+optuna>=4.0.0
+shap>=0.54.0
+
+# Deep Learning & Graph Neural Networks
+torch>=2.5.0
+torch-geometric>=2.6.0
+
+# Stream Drift Detection
+river>=0.21.0
+
+# Agentic Framework & Google GenAI
+google-genai>=1.0.0
+langgraph>=0.2.0
+langchain-core>=0.3.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+
+# API & Web Serving
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+sse-starlette>=2.1.0
+httpx>=0.28.0
+
+# Dashboard & Interactive Exploration
+streamlit>=1.40.0
+
+# Development, Quality & Testing
+pytest>=8.3.0
+pyyaml>=6.0.2
