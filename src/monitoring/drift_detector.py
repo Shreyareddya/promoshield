@@ -247,8 +247,15 @@ def run_drift_analysis(
             .map(oof_encoder.train_group_rates_)
             .fillna(oof_encoder.global_train_prior_)
         )
-        for c in gnn_cols:
-            cur_X[c] = 0.0
+        all_gnn_path = "data/processed/gnn_embeddings_all_users.npy"
+        if os.path.exists(all_gnn_path):
+            all_gnn_mmap = np.load(all_gnn_path, mmap_mode="r")
+            uids = cur_df["user_id"].values.astype(np.int64)
+            for j, c in enumerate(gnn_cols):
+                cur_X[c] = all_gnn_mmap[uids, j]
+        else:
+            for c in gnn_cols:
+                cur_X[c] = 0.0
         act_scores = model.predict_proba(cur_X[feature_names].fillna(0).values)[:, 1]
 
     score_psi = compute_psi(ref_scores, act_scores, buckets=10)

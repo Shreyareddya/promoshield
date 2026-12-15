@@ -76,12 +76,13 @@
   - Strict governance: Agents never modify ML scores or execute auto-bans; human analyst approval is mandatory.
   - Blinded benchmark ($N=100$ quarantined cases): **32/100 Fast-Path** (`3.44s/case` vs. `4.92s/case` Deep Graph), **100.00% pre-Critic & post-Critic groundedness**, **86.00% fraud recall**, **72.88% F1** (matching Score+SHAP `1.24s/case` with zero decision drift while adding verified dossiers & subgraphs).
 
-## Slide 10: Phase 16 — Production Batch Inference (2.96M Users) & Drift Monitoring
-- **Visual:** Tier distribution breakdown + River ADWIN / PSI summary table.
+## Slide 10: Phase 16 — Full-Graph Inductive Inference (2.96M Users) & Drift Monitoring
+- **Visual:** Embed [promoshield_cost_sensitivity.png](file:///g:/My%20Drive/Capstone/reports/figures/promoshield_cost_sensitivity.png) & [promoshield_drift_monitoring.png](file:///g:/My%20Drive/Capstone/reports/figures/promoshield_drift_monitoring.png).
 - **Key Points:**
-  - Scored all **2,962,344** unlabeled users in **37.86s** (39.79 MB Parquet).
-  - Routing: **85,281** `RECOMMEND_RESTRICTION` (202 `CRITICAL`, 85,079 `HIGH`), **2,786,924** `MANUAL_REVIEW`, **90,139** `AUTO_PASS`.
-  - Monitoring (`/monitoring/drift`): **18/22 features stable** (PSI < 0.10); 4 topology features & score PSI (3.2119) flagged by **River ADWIN (`delta=0.002`, 5 alerts)**—identifying labeled-vs-unlabeled degree selection shift (10.48 vs. 5.58) and zero-padded GNN embedding drift.
+  - Full-graph inductive GraphSAGE forward pass across **3,267,961** nodes and **20.02M** directed edges (`15.39s` CPU) eliminates zero-padded embeddings.
+  - Scored all **2,962,344** unlabeled users in **39.67s** (41.7 MB Parquet; mean score `0.2274`).
+  - Routing: **277,849** `RECOMMEND_RESTRICTION` (`13,208` `CRITICAL`, `264,641` `HIGH`), **1,838,591** `MANUAL_REVIEW`, **845,904** `AUTO_PASS` (`1,902,879` `LOW` tier).
+  - Monitoring (`/monitoring/drift`): **18/22 features stable** (PSI < 0.10); real inductive embeddings cut `Score PSI` $9\times$ (`3.2119` $\rightarrow$ **0.3540**) with **4 River ADWIN alerts** (`delta=0.002`) on degree/velocity selection shift.
 
 ## Slide 11: Phase 17 — Full-Stack Live Demo, Latency & Deployment Readiness
 - **Visual:** Live screenshots / walkthrough of React 19 + Cytoscape.js UI (`VITE_USE_MOCKS=false`).
@@ -93,6 +94,6 @@
 
 ## Slide 12: Limitations, Future Roadmap & Conclusion
 - **Key Points:**
-  - *Limitations:* Zero-padded inductive GNN embeddings on the 2.96M unlabeled batch (predictions only, no ground truth); partial reliance on $r_4$ retail-store clustering (though `0.6697` PR-AUC / `0.8403` ROC-AUC survives without $r_4$); interactive triage latency (`~223–449ms`) rather than sub-10ms inline checkout blocking.
-  - *Future Work:* Full-graph mini-batch GraphSAGE inference across all 3.27M nodes, dynamic temporal graph networks (TGN), and online ADWIN-triggered retraining.
-  - *Takeaway:* Verified end-to-end engineering from 22.45M raw transactions to IEEE manuscript & containerized deployment.
+  - *Limitations:* The 2.96M unlabeled accounts carry no ground-truth labels (tier counts represent predictions, not verified fraud); partial reliance on $r_4$ retail-store clustering (though `0.6697` PR-AUC / `0.8403` ROC-AUC survives without $r_4$); interactive triage latency (`~223–449ms`) rather than sub-10ms inline checkout blocking; cost sweep is an assumed-cost simulation.
+  - *Future Work:* Dynamic temporal graph networks (TGN), online ADWIN-triggered retraining, and running PromoGuardian's released TransR+autoencoder baseline head-to-head.
+  - *Takeaway:* Verified end-to-end engineering from 22.45M raw transactions to IEEE double-column journal manuscript & containerized deployment.

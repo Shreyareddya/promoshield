@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-07T04:38:11.737483+00:00",
-  "score_psi": 3.2119,
+  "timestamp": "2026-12-15T06:46:51.011866+00:00",
+  "score_psi": 0.354,
   "reference_sample_size": 50000,
   "production_sample_size": 45290,
   "feature_drift": [
@@ -183,16 +183,6 @@
   ],
   "adwin_alerts": [
     {
-      "stream": "calibrated_risk_score",
-      "detector": "River ADWIN (delta=0.002)",
-      "alert_count": 1,
-      "first_trigger_index": 9631,
-      "phase": "production_batch",
-      "baseline_mean": 0.2111,
-      "current_mean": 0.3541,
-      "severity": "MODERATE"
-    },
-    {
       "stream": "transaction_count",
       "detector": "River ADWIN (delta=0.002)",
       "alert_count": 2,
@@ -233,5 +223,5 @@
       "severity": "MODERATE"
     }
   ],
-  "elapsed_seconds": 9.93
+  "elapsed_seconds": 6.7
 }

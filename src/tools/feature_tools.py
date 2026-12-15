@@ -166,6 +166,17 @@ def _build_user_feature_vector(user_id: int, feature_names: List[str]) -> Option
             "community_size": float(u.get("group_size", 1)),
             "community_id_fraud_rate_oof": oof_rate,
         }
+        all_gnn_path = "data/processed/gnn_embeddings_all_users.npy"
+        if os.path.exists(all_gnn_path):
+            all_gnn_mmap = np.load(all_gnn_path, mmap_mode="r")
+            uid_int = int(user_id)
+            if 0 <= uid_int < len(all_gnn_mmap):
+                vec = all_gnn_mmap[uid_int]
+                for col in feature_names:
+                    if col.startswith("gnn_emb_"):
+                        idx_emb = int(col.split("_")[-1])
+                        if idx_emb < len(vec):
+                            feat_dict[col] = float(vec[idx_emb])
         for col in feature_names:
             feat_dict.setdefault(col, 0.0)
         return pd.DataFrame([feat_dict])[feature_names].fillna(0.0)

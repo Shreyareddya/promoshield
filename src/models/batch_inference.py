@@ -129,6 +129,14 @@ def run_batch_inference(
     logger.info(f"Total unlabeled accounts queued for inference: {total_unlabeled:,}")
 
     gnn_cols = [c for c in feature_names if c.startswith("gnn_emb_")]
+    all_gnn_mmap = None
+    all_gnn_path = "data/processed/gnn_embeddings_all_users.npy"
+    if os.path.exists(all_gnn_path):
+        all_gnn_mmap = np.load(all_gnn_path, mmap_mode="r")
+        logger.info(f"Loaded real inductive GraphSAGE embeddings via mmap: {all_gnn_mmap.shape}")
+    else:
+        logger.warning("Full-graph GNN embeddings not found; falling back to 0.0 padding.")
+
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     tmp_dir = Path("data/processed/batch_chunks")
     tmp_dir.mkdir(parents=True, exist_ok=True)
@@ -155,9 +163,18 @@ def run_batch_inference(
             df_chunk["community_id"].map(comm_rate_map).fillna(global_prior).astype(np.float32)
         )
 
-        # Populate inductive GNN embedding slots (zero-padded for unlabeled nodes)
-        for col in gnn_cols:
-            df_chunk[col] = 0.0
+        # Populate inductive GNN embedding slots from full-graph forward pass (zero-pad only if missing)
+        if all_gnn_mmap is not None:
+            uids = df_chunk["user_id"].values.astype(np.int64)
+            valid = (uids >= 0) & (uids < len(all_gnn_mmap))
+            emb_chunk = np.zeros((len(df_chunk), len(gnn_cols)), dtype=np.float32)
+            if np.any(valid):
+                emb_chunk[valid] = all_gnn_mmap[uids[valid], : len(gnn_cols)]
+            for j, col in enumerate(gnn_cols):
+                df_chunk[col] = emb_chunk[:, j]
+        else:
+            for col in gnn_cols:
+                df_chunk[col] = 0.0
 
         X_mat = df_chunk[feature_names].fillna(0.0).values.astype(np.float32)
         cal_probs = calibrated_model.predict_proba(X_mat)[:, 1]

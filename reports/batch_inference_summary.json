@@ -1,209 +1,209 @@
 {
   "total_unlabeled_scored": 2962344,
   "cost_optimal_threshold": 0.0909,
-  "flagged_above_threshold_count": 2872205,
-  "flagged_above_threshold_pct": 96.96,
+  "flagged_above_threshold_count": 2116440,
+  "flagged_above_threshold_pct": 71.44,
   "tier_distribution": {
-    "CRITICAL": 202,
-    "HIGH": 85079,
-    "MEDIUM": 2391258,
-    "LOW": 485805
+    "CRITICAL": 13208,
+    "HIGH": 264641,
+    "MEDIUM": 781616,
+    "LOW": 1902879
   },
   "action_distribution": {
-    "RECOMMEND_RESTRICTION": 85281,
-    "MANUAL_REVIEW": 2786924,
-    "AUTO_PASS": 90139
+    "RECOMMEND_RESTRICTION": 277849,
+    "MANUAL_REVIEW": 1838591,
+    "AUTO_PASS": 845904
   },
   "score_summary": {
-    "mean_calibrated_score": 0.3535,
-    "mean_stacking_score": 0.7197,
-    "p50_calibrated_score": 0.3915,
-    "p90_calibrated_score": 0.4815,
-    "p99_calibrated_score": 0.5602
+    "mean_calibrated_score": 0.2274,
+    "mean_stacking_score": 0.4469,
+    "p50_calibrated_score": 0.1762,
+    "p90_calibrated_score": 0.4727,
+    "p99_calibrated_score": 0.6667
   },
   "top_20_unlabeled_users": [
     {
-      "user_id": 918259,
-      "community_id": 1987167,
-      "degree": 3,
-      "transaction_count": 13,
-      "calibrated_risk_score": 0.8946999907493591,
-      "stacking_risk_score": 0.9352999925613403,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 857667,
-      "community_id": 857667,
-      "degree": 3,
-      "transaction_count": 8,
-      "calibrated_risk_score": 0.875,
-      "stacking_risk_score": 0.9348000288009644,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 1715115,
-      "community_id": 1985642,
-      "degree": 4,
-      "transaction_count": 8,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.930899977684021,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 1745029,
-      "community_id": 1745029,
-      "degree": 3,
-      "transaction_count": 1,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9305999875068665,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 1449269,
-      "community_id": 1449269,
-      "degree": 3,
-      "transaction_count": 9,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9304999709129333,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 476155,
-      "community_id": 2518348,
-      "degree": 3,
-      "transaction_count": 6,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9302999973297119,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 1829369,
-      "community_id": 2647521,
-      "degree": 3,
+      "user_id": 769496,
+      "community_id": 2982241,
+      "degree": 131,
       "transaction_count": 4,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9300000071525574,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9463000297546387,
       "risk_tier": "CRITICAL"
     },
     {
-      "user_id": 2049175,
-      "community_id": 3237400,
-      "degree": 25,
-      "transaction_count": 5,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9257000088691711,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 164606,
-      "community_id": 2481990,
-      "degree": 31,
-      "transaction_count": 15,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9236999750137329,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 3200048,
-      "community_id": 3213202,
-      "degree": 19,
+      "user_id": 45949,
+      "community_id": 2982241,
+      "degree": 127,
       "transaction_count": 6,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9225000143051147,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9463000297546387,
       "risk_tier": "CRITICAL"
     },
     {
-      "user_id": 2582045,
-      "community_id": 3260607,
-      "degree": 24,
-      "transaction_count": 7,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9222000241279602,
+      "user_id": 27257,
+      "community_id": 2982241,
+      "degree": 113,
+      "transaction_count": 2,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9463000297546387,
       "risk_tier": "CRITICAL"
     },
     {
-      "user_id": 2902184,
-      "community_id": 3145362,
-      "degree": 16,
+      "user_id": 1105220,
+      "community_id": 3082115,
+      "degree": 146,
       "transaction_count": 6,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9218999743461609,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9462000131607056,
       "risk_tier": "CRITICAL"
     },
     {
-      "user_id": 906937,
-      "community_id": 2481990,
-      "degree": 25,
-      "transaction_count": 17,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9204000234603882,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 788402,
-      "community_id": 2682871,
-      "degree": 19,
-      "transaction_count": 7,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9192000031471252,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 1900657,
-      "community_id": 3248136,
-      "degree": 10,
-      "transaction_count": 8,
-      "calibrated_risk_score": 0.8582000136375427,
-      "stacking_risk_score": 0.9186000227928162,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 1109340,
-      "community_id": 1618506,
-      "degree": 5,
-      "transaction_count": 7,
-      "calibrated_risk_score": 0.800000011920929,
-      "stacking_risk_score": 0.9308000206947327,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 2367543,
-      "community_id": 3176637,
-      "degree": 4,
-      "transaction_count": 12,
-      "calibrated_risk_score": 0.800000011920929,
-      "stacking_risk_score": 0.9308000206947327,
-      "risk_tier": "CRITICAL"
-    },
-    {
-      "user_id": 2158493,
-      "community_id": 2436781,
-      "degree": 4,
+      "user_id": 66856,
+      "community_id": 2982241,
+      "degree": 110,
       "transaction_count": 5,
-      "calibrated_risk_score": 0.800000011920929,
-      "stacking_risk_score": 0.9301999807357788,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9462000131607056,
       "risk_tier": "CRITICAL"
     },
     {
-      "user_id": 2921817,
-      "community_id": 3261971,
-      "degree": 3,
-      "transaction_count": 5,
-      "calibrated_risk_score": 0.800000011920929,
-      "stacking_risk_score": 0.9301999807357788,
+      "user_id": 2227516,
+      "community_id": 3082115,
+      "degree": 138,
+      "transaction_count": 7,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
       "risk_tier": "CRITICAL"
     },
     {
-      "user_id": 3034342,
-      "community_id": 3034342,
-      "degree": 3,
+      "user_id": 802789,
+      "community_id": 3082115,
+      "degree": 109,
+      "transaction_count": 2,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 575118,
+      "community_id": 3082115,
+      "degree": 106,
+      "transaction_count": 25,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 1545903,
+      "community_id": 3264785,
+      "degree": 91,
+      "transaction_count": 4,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 247075,
+      "community_id": 3082115,
+      "degree": 87,
+      "transaction_count": 16,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 704672,
+      "community_id": 3082115,
+      "degree": 85,
+      "transaction_count": 7,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 525654,
+      "community_id": 3082115,
+      "degree": 84,
+      "transaction_count": 6,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 2886108,
+      "community_id": 3254709,
+      "degree": 79,
+      "transaction_count": 2,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 2856771,
+      "community_id": 3254709,
+      "degree": 79,
+      "transaction_count": 3,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 421697,
+      "community_id": 3254709,
+      "degree": 75,
       "transaction_count": 8,
-      "calibrated_risk_score": 0.800000011920929,
-      "stacking_risk_score": 0.9301000237464905,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 309614,
+      "community_id": 3254709,
+      "degree": 69,
+      "transaction_count": 4,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 451106,
+      "community_id": 3254709,
+      "degree": 69,
+      "transaction_count": 5,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9460999965667725,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 343290,
+      "community_id": 3082115,
+      "degree": 99,
+      "transaction_count": 3,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9459999799728394,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 1531820,
+      "community_id": 3082115,
+      "degree": 95,
+      "transaction_count": 3,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9459999799728394,
+      "risk_tier": "CRITICAL"
+    },
+    {
+      "user_id": 1666958,
+      "community_id": 3264785,
+      "degree": 91,
+      "transaction_count": 2,
+      "calibrated_risk_score": 1.0,
+      "stacking_risk_score": 0.9459999799728394,
       "risk_tier": "CRITICAL"
     }
   ],
   "output_parquet": "data/processed/unlabeled_predictions.parquet",
-  "output_size_mb": 39.79,
-  "elapsed_seconds": 37.86
+  "output_size_mb": 41.7,
+  "elapsed_seconds": 39.67
 }

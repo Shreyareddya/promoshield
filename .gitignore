@@ -21,6 +21,8 @@ promo_dashboard/data/
 *.zip
 *.parquet
 *.joblib
+*.npy
+*.pt
 
 # Node / Frontend
 node_modules/
